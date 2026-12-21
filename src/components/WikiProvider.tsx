@@ -577,7 +577,7 @@ export function WikiProvider({ initialData, children }: { initialData: WikiData;
     [data.revisions],
   );
 
-  // 냉장고 지도 등 다른 화면에서 서버에 남긴 revision 을 즉시 기여자 집계에 반영한다.
+  // 재료 지도 등 다른 화면에서 서버에 남긴 revision 을 즉시 기여자 집계에 반영한다.
   const addRevision = useCallback((rev: Revision) => {
     dirtyRef.current = true;
     setData((prev) => {

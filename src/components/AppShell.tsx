@@ -11,7 +11,7 @@ import { useWiki } from "./WikiProvider";
 const TABS = [
   { href: "/", label: "홈", icon: "🏠" },
   { href: "/menu", label: "레시피", icon: "📖" },
-  { href: "/storage", label: "냉장고", icon: "🧊" },
+  { href: "/storage", label: "재료 지도", icon: "📍" },
   { href: "/guide", label: "가이드", icon: "📋" },
   { href: "/contributors", label: "기여자", icon: "🏆" },
 ];

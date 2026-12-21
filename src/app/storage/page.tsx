@@ -63,6 +63,8 @@ export default function StoragePage() {
   const [zoneId, setZoneId] = useState("");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  // /storage?zone=..&pin=.. 로 넘어왔을 때 강조를 유지할 핀
+  const [jumpPinId, setJumpPinId] = useState<string | null>(null);
   const [editor, setEditor] = useState<EditorDraft | null>(null);
   const [picker, setPicker] = useState<PickTarget | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -99,10 +101,26 @@ export default function StoragePage() {
             /* ignore corrupted local storage */
           }
         }
+        // /storage?zone=<zoneId>&pin=<pinId> 쿼리로 들어오면 해당 구역·핀을 자동 선택·강조
+        let qZone = "";
+        let qPin = "";
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          qZone = sp.get("zone") ?? "";
+          qPin = sp.get("pin") ?? "";
+        } catch {
+          /* ignore */
+        }
+        const queryPin = qPin ? ps.find((p) => p.id === qPin) : undefined;
+        const queryZone = qZone && zs.some((z) => z.id === qZone) ? qZone : queryPin?.zoneId ?? "";
         setMode(m);
         setZones(zs);
         setPins(ps);
-        setZoneId((prev) => (prev && zs.some((z) => z.id === prev) ? prev : zs[0]?.id ?? ""));
+        setZoneId((prev) => queryZone || (prev && zs.some((z) => z.id === prev) ? prev : zs[0]?.id ?? ""));
+        if (queryPin && (!queryZone || queryPin.zoneId === queryZone)) {
+          setSelectedId(queryPin.id);
+          setJumpPinId(queryPin.id);
+        }
       })
       .catch(() => undefined)
       .finally(() => {
@@ -309,6 +327,7 @@ export default function StoragePage() {
       return;
     }
     setSelectedId(null);
+    setJumpPinId(null);
     setConfirmDelete(false);
   };
 
@@ -370,7 +389,7 @@ export default function StoragePage() {
 
       // 로컬 저장 모드
       const now = new Date().toISOString();
-      const zoneTitle = currentZone?.name ?? "냉장고";
+      const zoneTitle = currentZone?.name ?? "재료 지도";
       if (editor.kind === "create") {
         const newPin: StoragePin = {
           id: localId("pin"),
@@ -472,7 +491,7 @@ export default function StoragePage() {
         addRevision(
           localRevision({
             entityId: pin.zoneId,
-            entityTitle: currentZone?.name ?? "냉장고",
+            entityTitle: currentZone?.name ?? "재료 지도",
             action: "저장 위치 삭제",
             authorName,
             summary: `'${pin.label}' 핀 삭제`,
@@ -556,7 +575,7 @@ export default function StoragePage() {
           localRevision({
             entityId: newZone.id,
             entityTitle: newZone.name,
-            action: "냉장고 사진 추가",
+            action: "재료 지도 사진 추가",
             authorName,
             summary: `새 구역 '${name}' 사진 추가`,
             snapshot: newZone,
@@ -584,9 +603,9 @@ export default function StoragePage() {
       {/* 헤더 */}
       <div className="mb-2.5 flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h1 className="text-xl font-extrabold tracking-tight text-ink-900">🧊 냉장고 지도</h1>
+          <h1 className="text-xl font-extrabold tracking-tight text-ink-900">📍 재료 지도</h1>
           <p className="mt-0.5 text-xs font-semibold text-ink-500">
-            바구니 저장 위치를 핀으로 표시해 둔 지도예요. 핀을 눌러 확인하세요.
+            냉장고·선반·수납장·조리기 등 재료 저장 위치를 핀으로 표시해 둔 지도예요. 핀을 눌러 확인하세요.
           </p>
         </div>
         {editUnlocked ? (
@@ -681,13 +700,13 @@ export default function StoragePage() {
 
       {loading ? (
         <div className="mx-auto max-w-2xl rounded-3xl bg-white px-5 py-16 text-center shadow-card ring-1 ring-ink-100/60">
-          <p className="animate-pulse text-sm font-bold text-ink-400">냉장고 지도를 불러오는 중…</p>
+          <p className="animate-pulse text-sm font-bold text-ink-400">재료 지도를 불러오는 중…</p>
         </div>
       ) : !currentZone ? (
         <div className="mx-auto max-w-2xl rounded-3xl bg-white px-5 py-12 text-center shadow-card ring-1 ring-ink-100/60">
-          <p className="text-4xl">🧊</p>
+          <p className="text-4xl">📍</p>
           <h2 className="mt-3 text-base font-extrabold text-ink-900">아직 등록된 구역 사진이 없어요</h2>
-          <p className="mt-1 text-xs text-ink-500">편집 잠금을 풀고 &lsquo;📷 새 구역 사진 추가&rsquo;로 첫 냉장고 사진을 올려 보세요.</p>
+          <p className="mt-1 text-xs text-ink-500">편집 잠금을 풀고 &lsquo;📷 새 구역 사진 추가&rsquo;로 첫 재료 보관 구역 사진을 올려 보세요.</p>
         </div>
       ) : (
         <>
@@ -712,6 +731,7 @@ export default function StoragePage() {
                     onClick={() => {
                       setZoneId(z.id);
                       setSelectedId(null);
+                      setJumpPinId(null);
                       setEditor(null);
                       setPicker(null);
                       setConfirmDelete(false);
@@ -720,7 +740,7 @@ export default function StoragePage() {
                       active ? "bg-ink-900 text-white" : "bg-white text-ink-500 ring-1 ring-ink-200"
                     }`}
                   >
-                    🧊 {z.name}
+                    📍 {z.name}
                   </button>
                 );
               })}
@@ -745,6 +765,8 @@ export default function StoragePage() {
                 {numbered.map(({ pin, no }) => {
                   const c = pinColor(pin.color);
                   const isSelected = selectedId === pin.id;
+                  const isJump = jumpPinId === pin.id;
+                  const emphasized = isSelected || isJump;
                   const matched = !normalizedQuery || matchesQuery(pin);
                   const dimmed = !!normalizedQuery && !matched;
                   const highlighted = !!normalizedQuery && matched;
@@ -756,27 +778,28 @@ export default function StoragePage() {
                         if (picker) return; // 위치 선택 중에는 사진 탭으로 좌표를 받는다
                         e.stopPropagation();
                         setConfirmDelete(false);
+                        setJumpPinId(null);
                         setSelectedId(pin.id);
                       }}
                       aria-label={`${no}번 핀 ${pin.label}`}
                       className={`group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center transition-all duration-150 ${
-                        isSelected ? "z-30 scale-125" : highlighted ? "z-20 scale-110" : ""
+                        emphasized ? "z-30 scale-125" : highlighted ? "z-20 scale-110" : ""
                       } ${dimmed ? "opacity-25 grayscale" : ""}`}
                       style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
                     >
                       <span
                         className={`relative flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-extrabold text-white shadow-lg ring-2 ring-white ${c.bg} ${
-                          isSelected ? "ring-4 ring-amber-300" : highlighted ? "ring-4 ring-yellow-300" : ""
+                          emphasized ? "ring-4 ring-amber-300" : highlighted ? "ring-4 ring-yellow-300" : ""
                         }`}
                       >
                         {no}
-                        {highlighted && !isSelected && (
+                        {((highlighted && !emphasized) || isJump) && (
                           <span className={`absolute inset-0 -z-10 animate-ping rounded-full ${c.bg} opacity-60`} aria-hidden />
                         )}
                       </span>
                       <span
                         className={`mt-0.5 truncate rounded shadow-sm ${
-                          isSelected || highlighted
+                          emphasized || highlighted
                             ? "max-w-[180px] bg-ink-900/90 px-2 py-0.5 text-[11px] font-extrabold leading-tight text-white backdrop-blur-sm"
                             : denseZone
                               ? "max-w-[68px] bg-white/95 px-1.5 py-0.5 text-[10px] font-bold leading-tight text-ink-800 ring-1 ring-ink-900/10"
@@ -894,7 +917,7 @@ export default function StoragePage() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-bold text-ink-400">
-                  {currentZone?.name ?? "냉장고"} · {selectedNo}번 핀
+                  {currentZone?.name ?? "재료 지도"} · {selectedNo}번 핀
                 </p>
                 <h2 className="break-words text-xl font-extrabold leading-tight text-ink-900">{selected.label}</h2>
               </div>
@@ -1144,7 +1167,7 @@ export default function StoragePage() {
               </button>
             </div>
             <p className="mt-1 text-xs font-medium leading-relaxed text-ink-500">
-              다른 냉장고나 선반 사진을 추가해 구역별로 핀을 관리할 수 있어요.
+              다른 냉장고·선반·수납장 사진을 추가해 구역별로 핀을 관리할 수 있어요.
             </p>
 
             <input
@@ -1168,7 +1191,7 @@ export default function StoragePage() {
                     📷
                   </span>
                   <span className="text-sm font-bold">구역 사진 선택하기</span>
-                  <span className="text-[11px] text-ink-400">냉장고·선반 사진 (JPG·PNG·WEBP)</span>
+                  <span className="text-[11px] text-ink-400">냉장고·선반·수납장 사진 (JPG·PNG·WEBP)</span>
                 </div>
               )}
             </button>

@@ -38,7 +38,7 @@ export function badgeFor(c: Omit<ContributorStats, "badges">, topName?: string):
   if (c.menuEdits >= 5) badges.push("👑 레시피 마스터");
   if (c.photoCount >= 3) badges.push("📸 사진 장인");
   if (c.guidelineEdits >= 2) badges.push("📜 가이드 수호자");
-  if (c.storageEdits >= 3) badges.push("🧊 냉장고 지기");
+  if (c.storageEdits >= 3) badges.push("📍 재료 지도 지기");
   if (c.edits >= 1) badges.push("🌱 새싹 기여자");
   return badges;
 }
@@ -129,6 +129,6 @@ export const BADGE_LEGEND: { icon: string; name: string; desc: string }[] = [
   { icon: "👑", name: "레시피 마스터", desc: "레시피를 5회 이상 편집" },
   { icon: "📸", name: "사진 장인", desc: "사진을 3장 이상 추가" },
   { icon: "📜", name: "가이드 수호자", desc: "가이드라인을 2회 이상 편집" },
-  { icon: "🧊", name: "냉장고 지기", desc: "냉장고 저장 위치 핀을 3회 이상 수정" },
+  { icon: "📍", name: "재료 지도 지기", desc: "재료 지도 저장 위치 핀을 3회 이상 수정" },
   { icon: "🌱", name: "새싹 기여자", desc: "첫 편집을 남긴 모든 기여자" },
 ];

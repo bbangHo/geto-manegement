@@ -116,7 +116,7 @@ function HistoryInner() {
               { k: "all", label: `전체 ${revisions.length}` },
               { k: "menu", label: `📖 레시피 ${revisions.filter((r) => r.entityType === "menu").length}` },
               { k: "guideline", label: `📋 가이드 ${revisions.filter((r) => r.entityType === "guideline").length}` },
-              { k: "storage", label: `🧊 냉장고 ${revisions.filter((r) => r.entityType === "storage").length}` },
+              { k: "storage", label: `📍 재료 지도 ${revisions.filter((r) => r.entityType === "storage").length}` },
             ] as const
           ).map((f) => (
             <button
@@ -180,7 +180,7 @@ function HistoryInner() {
                   </div>
 
                   <Link href={entityHref(r)} className="mt-1.5 block text-[15px] font-extrabold text-ink-900 hover:text-brand-600">
-                    {r.entityType === "menu" ? "📖" : r.entityType === "storage" ? "🧊" : "📋"} {r.entityTitle}
+                    {r.entityType === "menu" ? "📖" : r.entityType === "storage" ? "📍" : "📋"} {r.entityTitle}
                     {r.entityId === "order" ? "" : " →"}
                   </Link>
                   {r.summary && <p className="mt-1 text-xs leading-relaxed text-ink-600">💬 {r.summary}</p>}

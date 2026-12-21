@@ -15,9 +15,9 @@ const CATEGORY_ORDER = ["음료수", "식사류", "라면", "간식", "신메뉴
 const HUB_ITEMS = [
   {
     href: "/storage",
-    icon: "🧊",
-    title: "냉장고 지도",
-    desc: "재료 저장 위치를 사진 핀으로 바로 찾기",
+    icon: "📍",
+    title: "재료 지도",
+    desc: "냉장고·선반·수납장·조리기 위치를 사진 핀으로 바로 찾기",
     iconCls: "bg-sky-50 text-sky-600 ring-sky-100",
   },
   {

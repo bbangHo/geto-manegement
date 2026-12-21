@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ContributorChips } from "@/components/ContributorChips";
 import { RecipeEditor } from "@/components/RecipeEditor";
+import { RecipeStoragePins } from "@/components/RecipeStoragePins";
 import { RecipeFocusMode } from "@/components/RecipeFocusMode";
 import { StepTimer } from "@/components/StepTimer";
 import { Pill, StatusBadge } from "@/components/StatusBadge";
@@ -159,6 +160,9 @@ export default function RecipeDetailPage() {
           {menu.note}
         </div>
       )}
+
+      {/* 이 메뉴 재료 위치 (재료 지도 핀 연동) */}
+      <RecipeStoragePins menu={menu} />
 
       {/* 재료 */}
       {menu.ingredients?.length > 0 && (

@@ -332,7 +332,7 @@ export async function POST(req: NextRequest) {
         if (error) throw error;
         const revision = await insertRevision({
           entityId: existing.zoneId,
-          entityTitle: zone?.name ?? "냉장고",
+          entityTitle: zone?.name ?? "재료 지도",
           action: "저장 위치 삭제",
           authorName,
           summary: `'${existing.label}' 핀 삭제`,
@@ -374,7 +374,7 @@ export async function POST(req: NextRequest) {
         const revision = await insertRevision({
           entityId: zone.id,
           entityTitle: zone.name,
-          action: "냉장고 사진 추가",
+          action: "재료 지도 사진 추가",
           authorName,
           summary: `새 구역 '${name}' 사진 추가`,
           snapshot: zone,
