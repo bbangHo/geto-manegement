@@ -15,6 +15,14 @@
       "imageUrl": "/images/storage/kitchen-fridge.jpg",
       "sortOrder": 2,
       "updatedAt": "2026-12-21T07:16:00.000Z"
+    },
+    {
+      "id": "drink-fridge",
+      "name": "음료 냉장고",
+      "description": "Aqua FINE 음료 냉장고예요. 우유·탄산음료와 제육 재료·아이스티 파우치가 정리돼 있어요.",
+      "imageUrl": "/images/storage/drink-fridge.jpg",
+      "sortOrder": 3,
+      "updatedAt": "2026-12-21T07:16:00.000Z"
     }
   ],
   "pins": [
@@ -403,6 +411,58 @@
       "x": 54.5,
       "y": 85,
       "color": "amber",
+      "updatedAt": "2026-12-21T07:16:00.000Z",
+      "updatedBy": "매장 기본 매뉴얼",
+      "createdAt": "2026-12-21T07:16:00.000Z",
+      "createdBy": "매장 기본 매뉴얼"
+    },
+    {
+      "id": "df-pin-01",
+      "zoneId": "drink-fridge",
+      "label": "우유 1L",
+      "memo": "라떼·미숫가루·아이스초코용 우유",
+      "x": 25,
+      "y": 30,
+      "color": "sky",
+      "updatedAt": "2026-12-21T07:16:00.000Z",
+      "updatedBy": "매장 기본 매뉴얼",
+      "createdAt": "2026-12-21T07:16:00.000Z",
+      "createdBy": "매장 기본 매뉴얼"
+    },
+    {
+      "id": "df-pin-02",
+      "zoneId": "drink-fridge",
+      "label": "칠성사이다 · 몬스터",
+      "memo": "불빅몬·얼뽕사·에이드 제조용",
+      "x": 36,
+      "y": 40,
+      "color": "emerald",
+      "updatedAt": "2026-12-21T07:16:00.000Z",
+      "updatedBy": "매장 기본 매뉴얼",
+      "createdAt": "2026-12-21T07:16:00.000Z",
+      "createdBy": "매장 기본 매뉴얼"
+    },
+    {
+      "id": "df-pin-03",
+      "zoneId": "drink-fridge",
+      "label": "아이스티·파우치 재료",
+      "memo": "아샷추·음료 베이스 파우치",
+      "x": 62,
+      "y": 62,
+      "color": "amber",
+      "updatedAt": "2026-12-21T07:16:00.000Z",
+      "updatedBy": "매장 기본 매뉴얼",
+      "createdAt": "2026-12-21T07:16:00.000Z",
+      "createdBy": "매장 기본 매뉴얼"
+    },
+    {
+      "id": "df-pin-04",
+      "zoneId": "drink-fridge",
+      "label": "제육 재료",
+      "memo": "음료 냉장고 오른쪽 아래 박스 위 반찬통에 보관",
+      "x": 75,
+      "y": 61,
+      "color": "rose",
       "updatedAt": "2026-12-21T07:16:00.000Z",
       "updatedBy": "매장 기본 매뉴얼",
       "createdAt": "2026-12-21T07:16:00.000Z",

@@ -104,7 +104,8 @@ grant select on public.contributor_stats to anon, authenticated;
 insert into public.storage_zones (id, name, description, image_url, sort_order)
 values
   ('water-purifier-fridge', '정수기 옆 냉장고', '1~3단 바구니에 자주 쓰는 냉동 재료를 정리해 둔 냉장고예요. 핀을 눌러 저장 위치를 확인하고, 편집 모드에서 이름·위치를 옮길 수 있어요.', '/images/storage/water-purifier-fridge.jpg', 1),
-  ('kitchen-fridge', '주방 냉장고', '위에서부터 4층 → 3층 → 2층 → 1층 구조예요. 소스류·조미료·핫도그빵이 층별로 정리돼 있어요.', '/images/storage/kitchen-fridge.jpg', 2)
+  ('kitchen-fridge', '주방 냉장고', '위에서부터 4층 → 3층 → 2층 → 1층 구조예요. 소스류·조미료·핫도그빵이 층별로 정리돼 있어요.', '/images/storage/kitchen-fridge.jpg', 2),
+  ('drink-fridge', '음료 냉장고', 'Aqua FINE 음료 냉장고예요. 우유·탄산음료와 제육 재료·아이스티 파우치가 정리돼 있어요.', '/images/storage/drink-fridge.jpg', 3)
 on conflict (id) do nothing;
 
 -- ── 6. 초기 핀 시드 ──────────────────────────────────────────────────────────
@@ -140,7 +141,11 @@ values
   ('kf-pin-19', 'kitchen-fridge', '상추채', '2층 아래칸 왼쪽 바구니 · 상추채 — 주먹밥+대패삼겹비빔면·대패삼겹 비빔''밥''·쫄면', 30, 78, 'emerald', '매장 기본 매뉴얼', '매장 기본 매뉴얼', '2026-12-21T07:16:00.000Z'::timestamptz, '2026-12-21T07:16:00.000Z'::timestamptz),
   ('kf-pin-20', 'kitchen-fridge', '핫도그빵', '2층 아래칸 · 핫도그빵(번) — 베이직·마약·모짜렐라 핫도그용', 44, 77, 'amber', '매장 기본 매뉴얼', '매장 기본 매뉴얼', '2026-12-21T07:16:00.000Z'::timestamptz, '2026-12-21T07:16:00.000Z'::timestamptz),
   ('kf-pin-21', 'kitchen-fridge', '김치', '1층 왼쪽 스테인리스 통 · 김치 — 반찬용 (집게·가위 함께)', 35, 86, 'rose', '매장 기본 매뉴얼', '매장 기본 매뉴얼', '2026-12-21T07:16:00.000Z'::timestamptz, '2026-12-21T07:16:00.000Z'::timestamptz),
-  ('kf-pin-22', 'kitchen-fridge', '단무지', '1층 오른쪽 스테인리스 통 · 단무지', 54.5, 85, 'amber', '매장 기본 매뉴얼', '매장 기본 매뉴얼', '2026-12-21T07:16:00.000Z'::timestamptz, '2026-12-21T07:16:00.000Z'::timestamptz)
+  ('kf-pin-22', 'kitchen-fridge', '단무지', '1층 오른쪽 스테인리스 통 · 단무지', 54.5, 85, 'amber', '매장 기본 매뉴얼', '매장 기본 매뉴얼', '2026-12-21T07:16:00.000Z'::timestamptz, '2026-12-21T07:16:00.000Z'::timestamptz),
+  ('df-pin-01', 'drink-fridge', '우유 1L', '라떼·미숫가루·아이스초코용 우유', 25, 30, 'sky', '매장 기본 매뉴얼', '매장 기본 매뉴얼', '2026-12-21T07:16:00.000Z'::timestamptz, '2026-12-21T07:16:00.000Z'::timestamptz),
+  ('df-pin-02', 'drink-fridge', '칠성사이다 · 몬스터', '불빅몬·얼뽕사·에이드 제조용', 36, 40, 'emerald', '매장 기본 매뉴얼', '매장 기본 매뉴얼', '2026-12-21T07:16:00.000Z'::timestamptz, '2026-12-21T07:16:00.000Z'::timestamptz),
+  ('df-pin-03', 'drink-fridge', '아이스티·파우치 재료', '아샷추·음료 베이스 파우치', 62, 62, 'amber', '매장 기본 매뉴얼', '매장 기본 매뉴얼', '2026-12-21T07:16:00.000Z'::timestamptz, '2026-12-21T07:16:00.000Z'::timestamptz),
+  ('df-pin-04', 'drink-fridge', '제육 재료', '음료 냉장고 오른쪽 아래 박스 위 반찬통에 보관', 75, 61, 'rose', '매장 기본 매뉴얼', '매장 기본 매뉴얼', '2026-12-21T07:16:00.000Z'::timestamptz, '2026-12-21T07:16:00.000Z'::timestamptz)
 on conflict (id) do nothing;
 
 -- ── 확인용 ───────────────────────────────────────────────────────────────────
