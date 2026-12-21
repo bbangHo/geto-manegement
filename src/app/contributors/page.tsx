@@ -13,6 +13,7 @@ function badgeStyle(badge: string): string {
   if (badge.includes("레시피")) return "bg-orange-50 text-orange-700 ring-orange-200";
   if (badge.includes("사진")) return "bg-sky-50 text-sky-700 ring-sky-200";
   if (badge.includes("가이드")) return "bg-violet-50 text-violet-700 ring-violet-200";
+  if (badge.includes("냉장고")) return "bg-sky-50 text-sky-700 ring-sky-200";
   return "bg-emerald-50 text-emerald-700 ring-emerald-200";
 }
 
@@ -52,7 +53,7 @@ export default function ContributorsPage() {
         <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold backdrop-blur-sm">GitHub 스타일 컨트리뷰터</span>
         <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight">기여자 명예의 전당</h1>
         <p className="mt-1.5 max-w-md text-sm font-medium text-white/85">
-          PIN을 풀고 레시피·사진·가이드라인을 남긴 알바생들의 이름이 여기에 기록돼요.
+          PIN을 풀고 레시피·사진·가이드라인·냉장고 지도를 남긴 알바생들의 이름이 여기에 기록돼요.
         </p>
         <div className="mt-4 grid grid-cols-3 gap-2">
           {[
@@ -128,12 +129,13 @@ export default function ContributorsPage() {
                   </div>
                 </div>
               </div>
-              <div className="mt-4 grid grid-cols-4 gap-1.5">
+              <div className="mt-4 grid grid-cols-5 gap-1.5">
                 {[
                   { label: "편집", value: top.edits, icon: "✏️" },
                   { label: "사진", value: top.photoCount, icon: "📸" },
                   { label: "레시피", value: top.menuEdits, icon: "👨‍🍳" },
                   { label: "가이드", value: top.guidelineEdits, icon: "📋" },
+                  { label: "냉장고", value: top.storageEdits, icon: "🧊" },
                 ].map((s) => (
                   <div key={s.label} className="rounded-2xl bg-white/80 px-2 py-2 text-center">
                     <p className="text-[10px] font-bold text-ink-400">
@@ -173,7 +175,7 @@ export default function ContributorsPage() {
                         ))}
                       </div>
                       <p className="mt-1.5 text-[11px] font-semibold text-ink-500">
-                        ✏️ 편집 {c.edits} · 📸 사진 {c.photoCount} · 👨‍🍳 레시피 {c.menuEdits} · 📋 가이드 {c.guidelineEdits}
+                        ✏️ 편집 {c.edits} · 📸 사진 {c.photoCount} · 👨‍🍳 레시피 {c.menuEdits} · 📋 가이드 {c.guidelineEdits} · 🧊 냉장고 {c.storageEdits}
                       </p>
                       {titles.length > 0 && (
                         <p className="mt-1 truncate text-[11px] text-ink-400">

@@ -67,7 +67,7 @@ create policy "guidelines_public_read"
 -- ── 3. revisions (편집 역사 + 기여자) ────────────────────────────────────────
 create table if not exists public.revisions (
   id            text primary key default gen_random_uuid()::text,
-  entity_type   text not null check (entity_type in ('menu','guideline')),
+  entity_type   text not null check (entity_type in ('menu','guideline','storage')),
   entity_id     text not null,
   entity_title  text not null default '',
   action        text not null default '수정',
@@ -157,6 +157,7 @@ select
   coalesce(sum(photo_count), 0)::int                     as photo_count,
   count(*) filter (where entity_type = 'menu')::int      as menu_edits,
   count(*) filter (where entity_type = 'guideline')::int as guideline_edits,
+  count(*) filter (where entity_type = 'storage')::int   as storage_edits,
   min(created_at)                                        as first_at,
   max(created_at)                                        as last_at
 from public.revisions
@@ -170,3 +171,53 @@ grant select on public.contributor_stats to anon, authenticated;
 -- alter publication supabase_realtime add table public.menus;
 -- alter publication supabase_realtime add table public.guidelines;
 -- alter publication supabase_realtime add table public.revisions;
+
+
+-- ── 7. 냉장고 지도 (저장 위치 핀) ────────────────────────────────────────────
+-- 기존 프로젝트에 추가할 때는 supabase/storage.sql 을 실행하세요.
+create table if not exists public.storage_zones (
+  id          text primary key,
+  name        text not null,
+  description text,
+  image_url   text not null,
+  sort_order  integer not null default 0,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+
+create index if not exists storage_zones_sort_order_idx on public.storage_zones (sort_order);
+
+alter table public.storage_zones enable row level security;
+
+drop policy if exists "storage_zones_public_read" on public.storage_zones;
+create policy "storage_zones_public_read"
+  on public.storage_zones for select
+  to anon, authenticated
+  using (true);
+
+create table if not exists public.storage_pins (
+  id          text primary key default gen_random_uuid()::text,
+  zone_id     text not null references public.storage_zones(id) on delete cascade,
+  label       text not null,
+  memo        text,
+  x           double precision not null check (x >= 0 and x <= 100),
+  y           double precision not null check (y >= 0 and y <= 100),
+  color       text not null default 'orange',
+  created_by  text not null default '시스템',
+  updated_by  text not null default '시스템',
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+
+create index if not exists storage_pins_zone_idx on public.storage_pins (zone_id);
+create index if not exists storage_pins_updated_at_idx on public.storage_pins (updated_at desc);
+
+alter table public.storage_pins enable row level security;
+
+drop policy if exists "storage_pins_public_read" on public.storage_pins;
+create policy "storage_pins_public_read"
+  on public.storage_pins for select
+  to anon, authenticated
+  using (true);
+
+-- 초기 구역·핀 시드는 `npm run seed:storage` (scripts/seed-storage.mjs) 로 업로드합니다.

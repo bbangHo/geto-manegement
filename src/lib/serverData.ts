@@ -56,7 +56,7 @@ export async function getInitialWikiData(): Promise<WikiData> {
 
     const revisions: Revision[] = ((revRes.data ?? []) as Record<string, unknown>[]).map((r) => ({
       id: String(r.id),
-      entityType: (r.entity_type as "menu" | "guideline") ?? "menu",
+      entityType: (r.entity_type as "menu" | "guideline" | "storage") ?? "menu",
       entityId: String(r.entity_id ?? ""),
       entityTitle: String(r.entity_title ?? ""),
       action: String(r.action ?? ""),

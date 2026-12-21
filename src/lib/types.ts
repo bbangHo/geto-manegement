@@ -48,7 +48,7 @@ export interface Guideline {
 
 export interface Revision {
   id: string;
-  entityType: "menu" | "guideline";
+  entityType: "menu" | "guideline" | "storage";
   entityId: string;
   entityTitle: string;
   action: string;
@@ -94,6 +94,7 @@ export interface ContributorStats {
   photoCount: number;
   menuEdits: number;
   guidelineEdits: number;
+  storageEdits: number;
   entities: string[];
   firstAt: string;
   lastAt: string;

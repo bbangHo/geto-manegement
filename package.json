@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "seed:supabase": "node scripts/seed-supabase.mjs"
+    "seed:supabase": "node scripts/seed-supabase.mjs",
+    "seed:storage": "node scripts/seed-storage.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.47.10",

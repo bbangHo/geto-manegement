@@ -37,6 +37,7 @@ interface WikiContextValue {
   restoreRevision: (revisionId: string) => Promise<{ ok: boolean; error?: string }>;
   uploadImage: (file: File, folder?: string) => Promise<string | null>;
   revisionCountFor: (type: "menu" | "guideline", id: string) => number;
+  addRevision: (rev: Revision) => void;
 }
 
 const WikiContext = createContext<WikiContextValue | null>(null);
@@ -576,6 +577,15 @@ export function WikiProvider({ initialData, children }: { initialData: WikiData;
     [data.revisions],
   );
 
+  // 냉장고 지도 등 다른 화면에서 서버에 남긴 revision 을 즉시 기여자 집계에 반영한다.
+  const addRevision = useCallback((rev: Revision) => {
+    dirtyRef.current = true;
+    setData((prev) => {
+      if (prev.revisions.some((r) => r.id === rev.id)) return prev;
+      return { ...prev, revisions: [rev, ...prev.revisions] };
+    });
+  }, []);
+
   const value = useMemo<WikiContextValue>(
     () => ({
       data,
@@ -594,6 +604,7 @@ export function WikiProvider({ initialData, children }: { initialData: WikiData;
       restoreRevision,
       uploadImage,
       revisionCountFor,
+      addRevision,
     }),
     [
       data,
@@ -612,6 +623,7 @@ export function WikiProvider({ initialData, children }: { initialData: WikiData;
       restoreRevision,
       uploadImage,
       revisionCountFor,
+      addRevision,
     ],
   );
 

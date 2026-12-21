@@ -7,6 +7,7 @@ import { Avatar } from "@/components/Avatar";
 import { useWiki } from "@/components/WikiProvider";
 import { fullTime, relativeTime } from "@/lib/format";
 import type { MenuItem, Revision } from "@/lib/types";
+import type { StoragePin, StorageZone } from "@/lib/storage";
 import { requestUnlock } from "@/lib/ui";
 
 function actionTone(action: string): string {
@@ -27,6 +28,15 @@ function snapshotSummary(r: Revision): string | null {
       }장`;
     }
   }
+  if (r.entityType === "storage") {
+    const snap = r.snapshot as Partial<StoragePin & StorageZone> | null;
+    if (snap && typeof snap.x === "number" && typeof snap.y === "number") {
+      return `핀 위치 (${Math.round(snap.x)}%, ${Math.round(snap.y)}%)`;
+    }
+    if (snap && typeof snap.imageUrl === "string") {
+      return `구역 사진: ${snap.imageUrl.split("/").pop() ?? snap.imageUrl}`;
+    }
+  }
   return null;
 }
 
@@ -35,7 +45,7 @@ function HistoryInner() {
   const router = useRouter();
   const { data, editUnlocked, restoreRevision, showToast, authorName } = useWiki();
   const entityParam = sp.get("entity") || "";
-  const [typeFilter, setTypeFilter] = useState<"all" | "menu" | "guideline">("all");
+  const [typeFilter, setTypeFilter] = useState<"all" | "menu" | "guideline" | "storage">("all");
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -62,6 +72,7 @@ function HistoryInner() {
 
   const entityHref = (r: Revision) => {
     if (r.entityType === "menu") return `/recipe/${r.entityId}`;
+    if (r.entityType === "storage") return "/storage";
     if (r.entityId === "order") return "/guide";
     return `/guide?tab=${encodeURIComponent(r.entityId)}`;
   };
@@ -105,6 +116,7 @@ function HistoryInner() {
               { k: "all", label: `전체 ${revisions.length}` },
               { k: "menu", label: `📖 레시피 ${revisions.filter((r) => r.entityType === "menu").length}` },
               { k: "guideline", label: `📋 가이드 ${revisions.filter((r) => r.entityType === "guideline").length}` },
+              { k: "storage", label: `🧊 냉장고 ${revisions.filter((r) => r.entityType === "storage").length}` },
             ] as const
           ).map((f) => (
             <button
@@ -168,7 +180,7 @@ function HistoryInner() {
                   </div>
 
                   <Link href={entityHref(r)} className="mt-1.5 block text-[15px] font-extrabold text-ink-900 hover:text-brand-600">
-                    {r.entityType === "menu" ? "📖" : "📋"} {r.entityTitle}
+                    {r.entityType === "menu" ? "📖" : r.entityType === "storage" ? "🧊" : "📋"} {r.entityTitle}
                     {r.entityId === "order" ? "" : " →"}
                   </Link>
                   {r.summary && <p className="mt-1 text-xs leading-relaxed text-ink-600">💬 {r.summary}</p>}
@@ -180,7 +192,7 @@ function HistoryInner() {
                       <Link href={entityHref(r)} className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[11px] font-bold text-ink-600 ring-1 ring-ink-200 active:scale-95">
                         문서 보기
                       </Link>
-                      {r.entityType === "guideline" && r.entityId === "order" ? null : editUnlocked ? (
+                      {r.entityType === "storage" || (r.entityType === "guideline" && r.entityId === "order") ? null : editUnlocked ? (
                         <button
                           type="button"
                           onClick={() => setConfirmId(confirming ? null : r.id)}

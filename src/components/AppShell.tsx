@@ -11,6 +11,7 @@ import { useWiki } from "./WikiProvider";
 const TABS = [
   { href: "/", label: "홈", icon: "🏠" },
   { href: "/menu", label: "레시피", icon: "📖" },
+  { href: "/storage", label: "냉장고", icon: "🧊" },
   { href: "/guide", label: "가이드", icon: "📋" },
   { href: "/contributors", label: "기여자", icon: "🏆" },
 ];
@@ -171,7 +172,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* 모바일 하단 탭 바 */}
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-100 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-float backdrop-blur-md md:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-4">
+        <div className="mx-auto grid max-w-md grid-cols-5">
           {TABS.map((t) => {
             const active = isActive(pathname, t.href);
             return (
