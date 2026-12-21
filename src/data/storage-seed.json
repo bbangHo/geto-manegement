@@ -34,7 +34,7 @@
     },
     {
       "id": "zone-kitchen-upper-shelf",
-      "name": "주방 위 선반 (우동)",
+      "name": "어묵우동 재료",
       "description": "어묵우동 등에 쓰는 우동다시·맛술·혼다시 위치",
       "imageUrl": "/images/storage/kitchen-upper-shelf.jpg",
       "sortOrder": 5,
@@ -42,7 +42,7 @@
     },
     {
       "id": "zone-microwave-shelf",
-      "name": "전자레인지 & 양념 선반",
+      "name": "후레이크 · 양념",
       "description": "후레이크·우동건더기·깨·고춧가루·소금·겨자·핫도그 접시 위치",
       "imageUrl": "/images/storage/microwave-shelf.jpg",
       "sortOrder": 6,
@@ -50,7 +50,7 @@
     },
     {
       "id": "zone-window-seasoning",
-      "name": "창가 조미료 선반",
+      "name": "간장 · 참기름 · 설탕",
       "description": "핫도그 데우는 컵 · 간장 · 참기름 · 후추 · 설탕 위치",
       "imageUrl": "/images/storage/window-seasoning.jpg",
       "sortOrder": 7,
@@ -58,7 +58,7 @@
     },
     {
       "id": "zone-kitchen-lower-cabinet",
-      "name": "조리대 아래 수납장",
+      "name": "식용유 · 그릇 · 팬",
       "description": "식용유·라면/밥 그릇·참치캔·시즈닝 쉐이킹 봉투·후리가케·후라이팬 위치",
       "imageUrl": "/images/storage/kitchen-lower-cabinet.jpg",
       "sortOrder": 8,
@@ -66,7 +66,7 @@
     },
     {
       "id": "zone-choco-seasoning",
-      "name": "초코소스 · 시즈닝 선반",
+      "name": "달달구리 · 시즈닝",
       "description": "달달구리아이스초코 펌프통 및 시즈닝 가루 통 위치",
       "imageUrl": "/images/storage/choco-seasoning-shelf.jpg",
       "sortOrder": 9,
@@ -74,7 +74,7 @@
     },
     {
       "id": "zone-coffee-straw",
-      "name": "커피 원두 · 빨대 수납장",
+      "name": "커피 원두 · 빨대",
       "description": "음료대 아래 수납장 — 커피 원두와 여분 빨대 위치",
       "imageUrl": "/images/storage/coffee-straw-cabinet.jpg",
       "sortOrder": 10,
