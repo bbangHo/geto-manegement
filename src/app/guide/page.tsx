@@ -229,7 +229,7 @@ function GuideInner() {
       </div>
 
       {/* 탭 바 */}
-      <div className="no-scrollbar -mx-3 flex gap-1.5 overflow-x-auto px-3 pb-2 sm:-mx-4 sm:px-4">
+      <div className="mb-3 grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap">
         {guidelines.map((g) => {
           const isActive = g.id === active?.id;
           return (
@@ -237,14 +237,14 @@ function GuideInner() {
               key={g.id}
               type="button"
               onClick={() => selectTab(g.id)}
-              className={`flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2.5 text-xs font-bold transition active:scale-95 ${
+              className={`flex min-h-[40px] items-center gap-1.5 rounded-2xl px-3 py-2 text-left text-xs font-bold transition active:scale-95 ${
                 isActive ? "bg-ink-900 text-white shadow-md" : "bg-white text-ink-600 ring-1 ring-ink-200"
               }`}
             >
-              <span className="text-base" aria-hidden>
+              <span className="shrink-0 text-base" aria-hidden>
                 {g.emoji}
               </span>
-              {g.title}
+              <span className="truncate">{g.title}</span>
             </button>
           );
         })}
