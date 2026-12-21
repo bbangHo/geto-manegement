@@ -1,0 +1,287 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
+import { Avatar } from "@/components/Avatar";
+import { useWiki } from "@/components/WikiProvider";
+import { computeContributors } from "@/lib/contributors";
+import { categoryEmoji, relativeTime } from "@/lib/format";
+import { requestUnlock } from "@/lib/ui";
+
+const CATEGORY_ORDER = ["음료수", "식사류", "라면", "간식", "신메뉴.이벤트", "핫도그", "세트메뉴", "토핑", "반찬"];
+
+export default function HomePage() {
+  const { data, editUnlocked, showToast } = useWiki();
+  const router = useRouter();
+  const [q, setQ] = useState("");
+
+  const menus = data.menus;
+  const liveStats = useMemo(() => {
+    const byStatus = { full: 0, packaged: 0, needs: 0 };
+    const byCat = new Map<string, number>();
+    let withPhotos = 0;
+    for (const m of menus) {
+      byStatus[m.status] += 1;
+      byCat.set(m.category, (byCat.get(m.category) ?? 0) + 1);
+      if (m.thumb) withPhotos += 1;
+    }
+    return { byStatus, byCat, withPhotos };
+  }, [menus]);
+
+  const contributors = useMemo(() => computeContributors(data.revisions), [data.revisions]);
+  const recent = data.revisions.slice(0, 5);
+
+  const onSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const term = q.trim();
+    router.push(term ? `/menu?q=${encodeURIComponent(term)}` : "/menu");
+  };
+
+  const startEdit = () => {
+    if (editUnlocked) {
+      router.push("/menu?status=needs");
+      showToast("채워 볼 메뉴를 골라 레시피를 편집해 보세요 ✏️", "info");
+    } else {
+      requestUnlock();
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      {/* 히어로 */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 via-brand-500 to-amber-400 p-5 text-white shadow-card sm:p-7">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-white/15" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-16 right-16 h-36 w-36 rounded-full bg-white/10" aria-hidden />
+        <div className="pointer-events-none absolute right-8 top-16 text-6xl opacity-20" aria-hidden>
+          🍜
+        </div>
+        <div className="relative">
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold backdrop-blur-sm">
+            📱 신규 알바생을 위한 모바일 위키
+          </span>
+          <h1 className="mt-3 text-[26px] font-extrabold leading-tight tracking-tight sm:text-3xl">
+            {data.store.name}
+            <br />
+            <span className="text-amber-100">알바 가이드 &amp; 레시피 위키</span>
+          </h1>
+          <p className="mt-2 max-w-md text-sm font-medium text-white/90">
+            주문 받으면 바로 검색! 156개 메뉴 레시피·단계 사진·업무 가이드를 한 손에.
+          </p>
+
+          <form onSubmit={onSearch} className="mt-4 flex items-center gap-2 rounded-2xl bg-white p-1.5 shadow-lg">
+            <span className="pl-2.5 text-ink-400" aria-hidden>
+              🔍
+            </span>
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="메뉴·레시피 검색 (예: 짜계치, 김치찌개)"
+              className="min-w-0 flex-1 bg-transparent px-1 py-2 text-sm font-semibold text-ink-900 outline-none placeholder:font-normal placeholder:text-ink-400"
+              aria-label="메뉴·레시피 검색"
+            />
+            <button type="submit" className="shrink-0 rounded-xl bg-ink-900 px-4 py-2 text-sm font-bold text-white transition active:scale-95">
+              검색
+            </button>
+          </form>
+
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {[
+              { label: "메뉴", value: `${menus.length}개`, icon: "🍽️" },
+              { label: "정식 레시피", value: `${liveStats.byStatus.full}개`, icon: "✅" },
+              { label: "사진 매칭", value: `${liveStats.withPhotos}/${menus.length}`, icon: "📷" },
+              { label: "가이드 탭", value: `${data.guidelines.length}개`, icon: "📋" },
+            ].map((s) => (
+              <div key={s.label} className="rounded-2xl bg-white/15 px-3 py-2 backdrop-blur-sm">
+                <p className="text-[11px] font-semibold text-white/80">
+                  {s.icon} {s.label}
+                </p>
+                <p className="text-lg font-extrabold leading-tight">{s.value}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 음료 기준선 배너 */}
+      <Link
+        href="/guide?tab=cup-guide"
+        className="flex items-center gap-3 rounded-3xl bg-white p-3 shadow-card ring-1 ring-ink-100/60 transition hover:shadow-lg active:scale-[0.99]"
+      >
+        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-brand-50 p-1.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/notion/cup-guide.jpg" alt="신버전 투명컵 기준선 1·2·3" className="h-full w-full object-contain" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-[11px] font-bold text-brand-600">🥤 음료 계량 통일</p>
+          <p className="mt-0.5 text-[15px] font-extrabold leading-snug text-ink-900">신버전 투명컵 기준선 1 · 2 · 3</p>
+          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-500">
+            아이스아메리카노·달달구리초코·미숫가루라떼 등 모든 음료는 이 기준선으로 계량해요.
+          </p>
+        </div>
+        <span className="shrink-0 text-ink-300" aria-hidden>
+          ›
+        </span>
+      </Link>
+
+      {/* 카테고리 */}
+      <section className="rounded-3xl bg-white p-4 shadow-card ring-1 ring-ink-100/60">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-base font-extrabold text-ink-900">카테고리로 찾기</h2>
+          <Link href="/menu" className="text-xs font-bold text-brand-600">
+            전체 메뉴 →
+          </Link>
+        </div>
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+          {CATEGORY_ORDER.filter((c) => liveStats.byCat.has(c)).map((cat) => (
+            <Link
+              key={cat}
+              href={`/menu?category=${encodeURIComponent(cat)}`}
+              className="flex flex-col items-center gap-1 rounded-2xl bg-ink-50 px-2 py-3 text-center transition hover:bg-brand-50 active:scale-95"
+            >
+              <span className="text-2xl" aria-hidden>
+                {categoryEmoji(cat)}
+              </span>
+              <span className="text-xs font-bold text-ink-800">{cat === "신메뉴.이벤트" ? "신메뉴·이벤트" : cat}</span>
+              <span className="text-[10px] font-semibold text-ink-400">{liveStats.byCat.get(cat)}개</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 레시피 작성 필요 */}
+      <section className="flex items-center gap-3 rounded-3xl border border-amber-200 bg-amber-50/80 p-4">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-2xl">✏️</div>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-extrabold text-amber-900">
+            {liveStats.byStatus.needs}개 메뉴는 아직 레시피가 비어 있어요
+          </p>
+          <p className="mt-0.5 text-xs leading-relaxed text-amber-800/80">
+            아는 조리법·사진을 남겨서 위키를 같이 채워 주세요. 남긴 이름은 기여자 명예의 전당에 올라가요!
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-1.5">
+          <Link href="/menu?status=needs" className="rounded-xl bg-amber-500 px-3 py-2 text-center text-xs font-bold text-white active:scale-95">
+            채울 메뉴 보기
+          </Link>
+          {!editUnlocked && (
+            <button type="button" onClick={startEdit} className="rounded-xl bg-white px-3 py-2 text-center text-xs font-bold text-amber-700 ring-1 ring-amber-300 active:scale-95">
+              🔒 편집 시작
+            </button>
+          )}
+        </div>
+      </section>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {/* 최근 편집 */}
+        <section className="rounded-3xl bg-white p-4 shadow-card ring-1 ring-ink-100/60">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-base font-extrabold text-ink-900">🕘 최근 편집</h2>
+            <Link href="/history" className="text-xs font-bold text-brand-600">
+              전체 역사 →
+            </Link>
+          </div>
+          {recent.length === 0 ? (
+            <div className="rounded-2xl bg-ink-50 p-4 text-center">
+              <p className="text-2xl" aria-hidden>
+                ✍️
+              </p>
+              <p className="mt-1 text-sm font-bold text-ink-800">아직 편집 역사가 없어요</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink-500">첫 번째 편집의 주인공이 되어 보세요. 모든 변경은 역사에 남아 언제든 되돌릴 수 있어요.</p>
+              <button
+                type="button"
+                onClick={() => (editUnlocked ? router.push("/menu?status=needs") : requestUnlock())}
+                className="mt-3 rounded-xl bg-ink-900 px-4 py-2 text-xs font-bold text-white active:scale-95"
+              >
+                {editUnlocked ? "✏️ 편집할 메뉴 고르기" : "🔒 PIN으로 편집 시작"}
+              </button>
+            </div>
+          ) : (
+            <ul className="space-y-2">
+              {recent.map((r) => (
+                <li key={r.id}>
+                  <Link
+                    href={r.entityType === "menu" ? `/recipe/${r.entityId}` : r.entityId === "order" ? "/guide" : `/guide?tab=${r.entityId}`}
+                    className="flex items-center gap-2.5 rounded-2xl px-1.5 py-1.5 transition hover:bg-ink-50"
+                  >
+                    <Avatar name={r.authorName} size="md" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-bold text-ink-900">{r.entityTitle}</p>
+                      <p className="truncate text-[11px] font-semibold text-ink-500">
+                        {r.authorName} · {r.action}
+                        {r.photoCount > 0 ? ` · 📷 ${r.photoCount}` : ""}
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-[11px] font-semibold text-ink-400">{relativeTime(r.createdAt)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        {/* 기여자 명예의 전당 미리보기 */}
+        <section className="rounded-3xl bg-white p-4 shadow-card ring-1 ring-ink-100/60">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-base font-extrabold text-ink-900">🏆 기여자 명예의 전당</h2>
+            <Link href="/contributors" className="text-xs font-bold text-brand-600">
+              전체 보기 →
+            </Link>
+          </div>
+          {contributors.length === 0 ? (
+            <div className="rounded-2xl bg-gradient-to-br from-violet-50 to-brand-50 p-4 text-center">
+              <p className="text-2xl" aria-hidden>
+                🏆
+              </p>
+              <p className="mt-1 text-sm font-bold text-ink-800">아직 기여자가 없어요</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink-500">
+                PIN을 풀고 닉네임을 입력한 뒤 레시피·사진·가이드를 편집하면 자동으로 올라가요.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {contributors.slice(0, 3).map((c, i) => (
+                <div key={c.name} className="flex items-center gap-3 rounded-2xl bg-ink-50/70 px-3 py-2.5">
+                  <span className="w-5 shrink-0 text-center text-sm font-extrabold text-ink-400">{["🥇", "🥈", "🥉"][i] ?? i + 1}</span>
+                  <Avatar name={c.name} size="md" />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-extrabold text-ink-900">{c.name}</p>
+                    <p className="text-[11px] font-semibold text-ink-500">
+                      편집 {c.edits} · 사진 {c.photoCount} · {c.badges[0] ?? "🌱 새싹 기여자"}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-[11px] font-semibold text-ink-400">{relativeTime(c.lastAt)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+
+      {/* 숨김 아카이브 & 모드 안내 */}
+      <section className="grid gap-3 sm:grid-cols-2">
+        <Link
+          href="/menu?archive=1"
+          className="flex items-center gap-3 rounded-3xl bg-white p-4 shadow-card ring-1 ring-ink-100/60 transition hover:shadow-lg"
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-ink-100 text-xl">🗂</span>
+          <div className="min-w-0">
+            <p className="text-sm font-extrabold text-ink-900">숨김 메뉴 · 미등록 레시피 {data.archive.length}개</p>
+            <p className="text-xs text-ink-500">손님PC판매 X 품목과 노션 전용 레시피 보관함</p>
+          </div>
+        </Link>
+        <div className="flex items-center gap-3 rounded-3xl bg-white p-4 shadow-card ring-1 ring-ink-100/60">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 text-xl">{data.mode === "supabase" ? "☁️" : "💾"}</span>
+          <div className="min-w-0">
+            <p className="text-sm font-extrabold text-ink-900">{data.mode === "supabase" ? "Supabase 서버 저장 중" : "브라우저 저장 모드"}</p>
+            <p className="text-xs leading-relaxed text-ink-500">
+              {data.mode === "supabase"
+                ? "모든 알바생이 같은 위키를 함께 편집해요."
+                : "지금 편집은 이 기기의 브라우저(localStorage)에 저장돼요. Supabase 연결 시 모두와 공유돼요."}
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
