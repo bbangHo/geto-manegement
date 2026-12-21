@@ -71,6 +71,14 @@
       "imageUrl": "/images/storage/choco-seasoning-shelf.jpg",
       "sortOrder": 9,
       "updatedAt": "2026-12-21T08:28:00.000Z"
+    },
+    {
+      "id": "zone-coffee-straw",
+      "name": "커피 원두 · 빨대 수납장",
+      "description": "음료대 아래 수납장 — 커피 원두와 여분 빨대 위치",
+      "imageUrl": "/images/storage/coffee-straw-cabinet.jpg",
+      "sortOrder": 10,
+      "updatedAt": "2026-12-21T08:32:00.000Z"
     }
   ],
   "pins": [
@@ -921,6 +929,28 @@
       "y": 56.0,
       "color": "orange",
       "updatedAt": "2026-12-21T08:28:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-cfs-1",
+      "zoneId": "zone-coffee-straw",
+      "label": "커피 원두",
+      "memo": "왼쪽 수납장 위 칸 (원두 봉투)",
+      "x": 20.0,
+      "y": 43.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:32:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-cfs-2",
+      "zoneId": "zone-coffee-straw",
+      "label": "빨대 (여분)",
+      "memo": "오른쪽 수납장 위 칸 (검은 빨대 묶음)",
+      "x": 70.0,
+      "y": 45.0,
+      "color": "sky",
+      "updatedAt": "2026-12-21T08:32:00.000Z",
       "updatedBy": "초기 등록"
     }
   ]
