@@ -47,6 +47,14 @@
       "imageUrl": "/images/storage/microwave-shelf.jpg",
       "sortOrder": 6,
       "updatedAt": "2026-12-21T08:18:00.000Z"
+    },
+    {
+      "id": "zone-window-seasoning",
+      "name": "창가 조미료 선반",
+      "description": "핫도그 데우는 컵 · 간장 · 참기름 · 후추 · 설탕 위치",
+      "imageUrl": "/images/storage/window-seasoning.jpg",
+      "sortOrder": 7,
+      "updatedAt": "2026-12-21T08:21:00.000Z"
     }
   ],
   "pins": [
@@ -704,12 +712,12 @@
     {
       "id": "pin-ms-5",
       "zoneId": "zone-microwave-shelf",
-      "label": "소금",
-      "memo": "고춧가루 옆 컵(빨간 스푼)",
+      "label": "설탕",
+      "memo": "고춧가루 옆 컵(빨간 스푼) — 소금 아님, 설탕!",
       "x": 47.0,
       "y": 60.0,
       "color": "sky",
-      "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedAt": "2026-12-21T08:21:00.000Z",
       "updatedBy": "초기 등록"
     },
     {
@@ -743,6 +751,61 @@
       "y": 46.0,
       "color": "sky",
       "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ws-1",
+      "zoneId": "zone-window-seasoning",
+      "label": "핫도그 데우는 컵",
+      "memo": "왼쪽 갈색 컵 — 핫도그 빵·소세지 데울 때 사용",
+      "x": 10.5,
+      "y": 58.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:21:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ws-2",
+      "zoneId": "zone-window-seasoning",
+      "label": "간장",
+      "memo": "바구니 맨 왼쪽 소스통",
+      "x": 26.5,
+      "y": 50.0,
+      "color": "orange",
+      "updatedAt": "2026-12-21T08:21:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ws-3",
+      "zoneId": "zone-window-seasoning",
+      "label": "참기름",
+      "memo": "간장 오른쪽 소스통",
+      "x": 37.0,
+      "y": 50.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:21:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ws-4",
+      "zoneId": "zone-window-seasoning",
+      "label": "후추",
+      "memo": "노란 뚜껑 통",
+      "x": 52.0,
+      "y": 50.0,
+      "color": "violet",
+      "updatedAt": "2026-12-21T08:21:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ws-5",
+      "zoneId": "zone-window-seasoning",
+      "label": "설탕",
+      "memo": "오른쪽 투명 컵(분홍 스푼)",
+      "x": 73.0,
+      "y": 58.0,
+      "color": "sky",
+      "updatedAt": "2026-12-21T08:21:00.000Z",
       "updatedBy": "초기 등록"
     }
   ]
