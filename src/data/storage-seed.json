@@ -23,6 +23,14 @@
       "imageUrl": "/images/storage/drink-fridge.jpg",
       "sortOrder": 3,
       "updatedAt": "2026-12-21T07:16:00.000Z"
+    },
+    {
+      "id": "zone-ramen-cooker",
+      "name": "라면 조리기 버튼",
+      "description": "글씨가 지워진 즉석식품 조리기 버튼 위치 안내 (왼쪽/오른쪽 화구 공통 구조)",
+      "imageUrl": "/images/storage/ramen-cooker.jpg",
+      "sortOrder": 4,
+      "updatedAt": "2026-12-21T08:12:00.000Z"
     }
   ],
   "pins": [
@@ -467,6 +475,138 @@
       "updatedBy": "매장 기본 매뉴얼",
       "createdAt": "2026-12-21T07:16:00.000Z",
       "createdBy": "매장 기본 매뉴얼"
+    },
+    {
+      "id": "pin-rc-1",
+      "zoneId": "zone-ramen-cooker",
+      "label": "조리시작(좌)",
+      "memo": "왼쪽 화구 빨간 버튼 — 메뉴 선택 후 누르면 조리 시작",
+      "x": 10.5,
+      "y": 38.0,
+      "color": "orange",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-rc-2",
+      "zoneId": "zone-ramen-cooker",
+      "label": "물량추가(좌)",
+      "memo": "왼쪽 화구 주황 ▲ 버튼 — 물 조금 더 넣을 때 (냉라면 등)",
+      "x": 21.0,
+      "y": 45.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-rc-3",
+      "zoneId": "zone-ramen-cooker",
+      "label": "시간추가(좌)",
+      "memo": "왼쪽 화구 주황 ▼ 버튼 — 끓이는 시간 연장 (냉라면 등)",
+      "x": 28.5,
+      "y": 45.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-rc-4",
+      "zoneId": "zone-ramen-cooker",
+      "label": "라면 기본(좌)",
+      "memo": "글씨 지워진 왼쪽 맨 끝 버튼 — 일반 라면·우동 기본 조리",
+      "x": 11.5,
+      "y": 53.5,
+      "color": "sky",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-rc-5",
+      "zoneId": "zone-ramen-cooker",
+      "label": "짜장볶음면",
+      "memo": "짜장볶음면·짜파게티 등 볶음면 조리 버튼",
+      "x": 21.0,
+      "y": 53.5,
+      "color": "violet",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-rc-6",
+      "zoneId": "zone-ramen-cooker",
+      "label": "짬뽕면",
+      "memo": "짬뽕면 조리 버튼",
+      "x": 28.5,
+      "y": 53.5,
+      "color": "violet",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-rc-7",
+      "zoneId": "zone-ramen-cooker",
+      "label": "떡볶이",
+      "memo": "떡볶이 조리 버튼",
+      "x": 37.0,
+      "y": 53.5,
+      "color": "violet",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-rc-8",
+      "zoneId": "zone-ramen-cooker",
+      "label": "조리시작(우)",
+      "memo": "오른쪽 화구 빨간 버튼 — 메뉴 선택 후 누르면 조리 시작",
+      "x": 89.0,
+      "y": 38.0,
+      "color": "orange",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-rc-9",
+      "zoneId": "zone-ramen-cooker",
+      "label": "시간추가(우)",
+      "memo": "오른쪽 화구 주황 ▼ 버튼 — 끓이는 시간 연장",
+      "x": 71.0,
+      "y": 45.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-rc-10",
+      "zoneId": "zone-ramen-cooker",
+      "label": "물량추가(우)",
+      "memo": "오른쪽 화구 주황 ▲ 버튼 — 물 추가",
+      "x": 79.0,
+      "y": 45.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-rc-11",
+      "zoneId": "zone-ramen-cooker",
+      "label": "라볶이",
+      "memo": "라볶이 버튼 — 쫄면 끓일 때도 사용(라볶이→조리시작)",
+      "x": 79.0,
+      "y": 53.5,
+      "color": "emerald",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-rc-12",
+      "zoneId": "zone-ramen-cooker",
+      "label": "데움",
+      "memo": "글씨 지워진 오른쪽 맨 끝 버튼 — 쫄면(데움→조리시작) 등 재가열",
+      "x": 88.0,
+      "y": 53.5,
+      "color": "sky",
+      "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
     }
   ]
 }
