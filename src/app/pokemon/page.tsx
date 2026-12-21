@@ -240,6 +240,9 @@ export default function PokemonPage() {
     [snapshot, trainerName],
   );
   const myIds = useMemo(() => new Set(mySpecies.map((s) => s.pokemonId)), [mySpecies]);
+  const myRankIdx = trainerName ? (snapshot?.ranking.findIndex((t) => t.trainerName === trainerName) ?? -1) : -1;
+  const myRank = myRankIdx >= 0 ? myRankIdx + 1 : null;
+  const myRecord = myRankIdx >= 0 && snapshot ? snapshot.ranking[myRankIdx] : null;
 
   const countForFilter = (f: "all" | "mine" | "found" | "undiscovered") => {
     if (f === "all") return POKEMON_TOTAL;
@@ -467,6 +470,128 @@ export default function PokemonPage() {
           </button>
         </div>
       )}
+
+      {/* ── 🏆 트레이너 랭킹 (상단 — 1~3등 + 내 순위 한눈에) ─────────────── */}
+      <section className="rounded-3xl bg-white p-4 shadow-card ring-1 ring-ink-100/60">
+        <div className="mb-2.5 flex items-center justify-between">
+          <h2 className="text-base font-extrabold text-ink-900">🏆 트레이너 랭킹</h2>
+          <span className="text-[11px] font-bold text-ink-400">트레이너 {snapshot?.ranking.length ?? 0}명</span>
+        </div>
+
+        {!snapshot || snapshot.ranking.length === 0 ? (
+          <div className="rounded-2xl bg-ink-50 px-4 py-5 text-center">
+            <p className="text-3xl" aria-hidden>
+              🏆
+            </p>
+            <p className="mt-2 text-sm font-extrabold text-ink-800">아직 랭킹이 비어 있어요</p>
+            <p className="mt-1 text-xs text-ink-500">첫 포획으로 1위를 차지해 보세요!</p>
+            {loggedIn && (
+              <p className="mt-2 text-[11px] font-bold text-ink-500">
+                내 순위: <span className="text-rose-600">아직 포획 전</span> · 첫 몬스터볼을 던져 보세요!
+              </p>
+            )}
+          </div>
+        ) : (
+          <>
+            {/* 1~3등 포디움 */}
+            <div className="grid grid-cols-3 gap-1.5">
+              {[1, 0, 2].map((slot) => {
+                const t = snapshot.ranking[slot];
+                const medal = ["🥇", "🥈", "🥉"][slot];
+                const orderCls = slot === 0 ? "order-2" : slot === 1 ? "order-1" : "order-3";
+                if (!t) {
+                  return (
+                    <div
+                      key={`empty-${slot}`}
+                      className={`${orderCls} flex min-h-[104px] items-center justify-center rounded-2xl bg-ink-50/70 p-2 text-center text-[10px] font-semibold text-ink-300 ring-1 ring-ink-100`}
+                    >
+                      {medal} 아직 없음
+                    </div>
+                  );
+                }
+                const isMe = t.trainerName === trainerName;
+                return (
+                  <div
+                    key={t.trainerName}
+                    className={`${orderCls} relative flex flex-col items-center rounded-2xl p-2 text-center ring-1 ${
+                      isMe ? "bg-emerald-50 ring-emerald-300" : "bg-gradient-to-br from-amber-50/70 to-ink-50/70 ring-ink-100"
+                    } ${slot === 0 ? "pb-3 pt-2.5" : "mt-2"}`}
+                  >
+                    <span className="text-xl leading-none" aria-hidden>
+                      {medal}
+                    </span>
+                    <Avatar name={t.trainerName} size="sm" />
+                    <p className="mt-1 w-full truncate text-[11px] font-extrabold text-ink-900">
+                      {t.trainerName}
+                      {isMe ? " (나)" : ""}
+                    </p>
+                    <p className="text-[10px] font-bold text-ink-600">총 {t.total}마리</p>
+                    <p className="text-[9px] font-semibold text-ink-400">
+                      도감 {t.unique}종{t.shiny > 0 ? ` · ✨${t.shiny}` : ""}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* 내 순위 */}
+            {loggedIn && (
+              <div
+                className={`mt-2 flex items-center gap-2.5 rounded-2xl px-3 py-2.5 ring-1 ${
+                  myRank ? "bg-emerald-50 ring-emerald-200" : "bg-ink-50 ring-ink-100"
+                }`}
+              >
+                <span className="w-8 shrink-0 text-center text-sm font-extrabold text-ink-500">
+                  {myRank ? `${myRank}위` : "—"}
+                </span>
+                <Avatar name={trainerName} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-extrabold text-ink-900">{trainerName} (내 순위)</p>
+                  <p className="text-[11px] font-semibold text-ink-500">
+                    {myRecord
+                      ? `총 ${myRecord.total}마리 · 도감 ${myRecord.unique}종${myRecord.shiny > 0 ? ` · ✨ 이로치 ${myRecord.shiny}` : ""}${
+                          myRecord.legendary > 0 ? ` · 🟡 전설 ${myRecord.legendary}` : ""
+                        }`
+                      : "아직 포획 전이에요 · 첫 몬스터볼을 던져 보세요!"}
+                  </p>
+                </div>
+                {myRecord && (
+                  <span className="shrink-0 text-[10px] font-semibold text-ink-400">{relativeTime(myRecord.lastAt)}</span>
+                )}
+              </div>
+            )}
+
+            {/* 4위 이하 (상위 10명까지) */}
+            {snapshot.ranking.length > 3 && (
+              <ol className="mt-2 space-y-1.5">
+                {snapshot.ranking.slice(3, 10).map((t, i) => (
+                  <li
+                    key={t.trainerName}
+                    className={`flex items-center gap-2 rounded-xl px-2.5 py-1.5 ${
+                      t.trainerName === trainerName ? "bg-emerald-50 ring-1 ring-emerald-200" : "bg-ink-50/60"
+                    }`}
+                  >
+                    <span className="w-5 shrink-0 text-center text-[11px] font-extrabold text-ink-400">{i + 4}</span>
+                    <Avatar name={t.trainerName} size="xs" />
+                    <p className="min-w-0 flex-1 truncate text-xs font-bold text-ink-800">
+                      {t.trainerName}
+                      {t.trainerName === trainerName ? " (나)" : ""}
+                    </p>
+                    <span className="shrink-0 text-[10px] font-semibold text-ink-500">
+                      {t.total}마리 · {t.unique}종{t.shiny > 0 ? ` · ✨${t.shiny}` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {snapshot.ranking.length > 10 && (
+              <p className="mt-1.5 text-center text-[10px] font-semibold text-ink-400">
+                상위 10명 표시 · 총 {snapshot.ranking.length}명 참여 중
+              </p>
+            )}
+          </>
+        )}
+      </section>
 
       {/* ── 🌿 야생 출몰 구역 ──────────────────────────────────────────── */}
       <section>
@@ -765,51 +890,6 @@ export default function PokemonPage() {
               );
             })}
           </div>
-        )}
-      </section>
-
-      {/* ── 🏆 트레이너 랭킹 ───────────────────────────────────────────── */}
-      <section className="rounded-3xl bg-white p-4 shadow-card ring-1 ring-ink-100/60">
-        <div className="mb-2.5 flex items-center justify-between">
-          <h2 className="text-base font-extrabold text-ink-900">🏆 트레이너 랭킹</h2>
-          <span className="text-[11px] font-bold text-ink-400">트레이너 {snapshot?.ranking.length ?? 0}명</span>
-        </div>
-        {!snapshot || snapshot.ranking.length === 0 ? (
-          <div className="rounded-2xl bg-ink-50 px-4 py-6 text-center">
-            <p className="text-3xl" aria-hidden>
-              🏆
-            </p>
-            <p className="mt-2 text-sm font-extrabold text-ink-800">아직 랭킹이 비어 있어요</p>
-            <p className="mt-1 text-xs text-ink-500">첫 포획으로 1위를 차지해 보세요!</p>
-          </div>
-        ) : (
-          <ol className="space-y-2">
-            {snapshot.ranking.slice(0, 20).map((t, i) => (
-              <li
-                key={t.trainerName}
-                className={`flex items-center gap-2.5 rounded-2xl px-3 py-2.5 ${
-                  t.trainerName === trainerName ? "bg-emerald-50 ring-1 ring-emerald-200" : "bg-ink-50/70"
-                }`}
-              >
-                <span className="w-6 shrink-0 text-center text-sm font-extrabold text-ink-400">
-                  {["🥇", "🥈", "🥉"][i] ?? i + 1}
-                </span>
-                <Avatar name={t.trainerName} size="md" />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-extrabold text-ink-900">
-                    {t.trainerName}
-                    {t.trainerName === trainerName ? " (나)" : ""}
-                  </p>
-                  <p className="text-[11px] font-semibold text-ink-500">
-                    총 {t.total}마리 · 도감 {t.unique}종
-                    {t.shiny > 0 ? ` · ✨ 이로치 ${t.shiny}` : ""}
-                    {t.legendary > 0 ? ` · 🟡 전설 ${t.legendary}` : ""}
-                  </p>
-                </div>
-                <span className="shrink-0 text-[10px] font-semibold text-ink-400">{relativeTime(t.lastAt)}</span>
-              </li>
-            ))}
-          </ol>
         )}
       </section>
 
