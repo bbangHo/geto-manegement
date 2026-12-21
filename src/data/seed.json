@@ -2233,17 +2233,32 @@
       "thumbSource": "custom",
       "badges": [],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "유자청 3숟가락",
+        "따뜻한 물 (정수기 온수)",
+        "머그컵"
+      ],
+      "steps": [
+        {
+          "id": "24415-s1",
+          "text": "머그컵에 유자청 3숟가락 넣기",
+          "image": "/images/notion/24415-1.jpg"
+        },
+        {
+          "id": "24415-s2",
+          "text": "정수기 따뜻한 물을 사진 높이만큼 채우고 잘 저어 마무리",
+          "image": "/images/notion/24415-2.jpg"
+        }
+      ],
       "tips": [
-        "꿀유자차 조리법이 노션·vFlat에 없습니다. 계량을 확인해 위키에 작성해 주세요."
+        "유자청 3숟가락 + 사진 속 물 높이 참고해서 잘 저어 나가기"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
-      "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "updatedAt": "2026-12-21T19:10:00+09:00",
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "머그컵에 유자청 3숟가락 + 따뜻한 물 사진 높이만큼"
     },
     {
       "id": "23976",
