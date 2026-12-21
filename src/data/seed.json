@@ -369,11 +369,13 @@
         },
         {
           "text": "투명컵에 얼음 가득 — 기준선 1까지",
-          "id": "23374-s2"
+          "id": "23374-s2",
+          "photo": "/images/notion/cup-guide.jpg"
         },
         {
           "text": "물 50% 채우기 — 기준선 3까지",
-          "id": "23374-s3"
+          "id": "23374-s3",
+          "photo": "/images/notion/cup-guide.jpg"
         },
         {
           "text": "1샷 컵에 넣고 뚜껑 + 빨대 마무리",
@@ -572,7 +574,8 @@
         },
         {
           "text": "우유를 점선까지 (전용컵 기준)",
-          "id": "24146-s2"
+          "id": "24146-s2",
+          "photo": "/images/notion/cup-guide.jpg"
         },
         {
           "text": "미숫가루 3번 추가",
@@ -627,7 +630,8 @@
       "steps": [
         {
           "text": "1리터 컵에 우유를 기준선까지 (기본 2배)",
-          "id": "24427-s1"
+          "id": "24427-s1",
+          "photo": "/images/notion/cup-guide.jpg"
         },
         {
           "text": "미숫가루 6번 (기본 3번 × 2)",
@@ -681,7 +685,8 @@
         },
         {
           "text": "아이스티를 점선까지 (기준선 확인)",
-          "id": "24320-s2"
+          "id": "24320-s2",
+          "photo": "/images/notion/cup-guide.jpg"
         },
         {
           "text": "콜드브루를 위에 부어 마무리",
@@ -728,7 +733,8 @@
         },
         {
           "text": "아이스티를 기준선까지 (기본 2배)",
-          "id": "24428-s2"
+          "id": "24428-s2",
+          "photo": "/images/notion/cup-guide.jpg"
         },
         {
           "text": "콜드브루를 위에 부어 마무리",
@@ -770,7 +776,8 @@
       "steps": [
         {
           "text": "기본 컵에 우유를 기준선까지 붓기 (구버전 표기: 점선)",
-          "id": "24162-s1"
+          "id": "24162-s1",
+          "photo": "/images/notion/cup-guide.jpg"
         },
         {
           "text": "초콜릿소스 3번",
@@ -821,7 +828,8 @@
       "steps": [
         {
           "text": "1리터 컵에 우유를 기준선까지 (기본 2배)",
-          "id": "24426-s1"
+          "id": "24426-s1",
+          "photo": "/images/notion/cup-guide.jpg"
         },
         {
           "text": "초콜릿소스 6번 (기본 3번 × 2)",
@@ -3243,7 +3251,8 @@
       "steps": [
         {
           "text": "1리터 컵에 얼음(점선) 넣기",
-          "id": "24408-s1"
+          "id": "24408-s1",
+          "photo": "/images/notion/cup-guide.jpg"
         },
         {
           "text": "몬스터에너지 붓기",
