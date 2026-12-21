@@ -49,6 +49,13 @@ const HUB_ITEMS = [
     iconCls: "bg-indigo-50 text-indigo-600 ring-indigo-100",
   },
   {
+    href: "/guide?tab=feature-requests",
+    icon: "💡",
+    title: "기능 건의",
+    desc: "있으면 좋은 기능 · 개선 의견 남기기",
+    iconCls: "bg-yellow-50 text-yellow-600 ring-yellow-100",
+  },
+  {
     href: "/contributors",
     icon: "🏆",
     title: "기여자 명예의 전당",
