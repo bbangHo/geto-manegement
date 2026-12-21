@@ -194,14 +194,17 @@ function defaultKeywords(label: string): string[] {
   return Array.from(new Set(chunks));
 }
 
-function ruleFor(label: string, zoneName: string): PinRule | null {
+function ruleFor(label: string, zone: StorageZone): PinRule | null {
   const normLabel = matchNorm(label);
   // 긴 라벨 조각을 먼저 검사해 "치즈"가 "치즈스틱"에 먼저 걸리는 일을 피한다.
   for (const rule of PIN_RULES) {
     if (normLabel.includes(rule.labelIncludes)) {
-      // 같은 라벨의 간장 핀이 주방 냉장고·창가 두 곳에 있다.
+      // 같은 라벨의 간장 핀이 주방 냉장고·창가(간장·참기름·설탕) 두 곳에 있다.
       // 창가 간장은 '맛간장'(주방 냉장고 보관) 표기를 간장으로 오인하지 않게 막는다.
-      if (rule.labelIncludes === "간장" && zoneName.includes("창가")) {
+      if (
+        rule.labelIncludes === "간장" &&
+        (zone.id === "zone-window-seasoning" || zone.name.includes("창가") || zone.name.includes("참기름"))
+      ) {
         return { ...rule, exclude: [...(rule.exclude ?? []), "맛간장"] };
       }
       return rule;
@@ -245,7 +248,7 @@ export function matchRecipeStoragePins(
   for (const pin of pins) {
     const zone = zoneById.get(pin.zoneId);
     if (!zone) continue;
-    const rule = ruleFor(pin.label, zone.name);
+    const rule = ruleFor(pin.label, zone);
     const keywords = rule ? rule.keywords : defaultKeywords(pin.label);
     if (keywords.length === 0 && !(rule?.hotdog && isHotdog)) continue;
     if (rule?.exclude?.some((ex) => haystack.includes(ex))) continue;
@@ -279,4 +282,21 @@ export function matchRecipeStoragePins(
     return a.pin.id.localeCompare(b.pin.id);
   });
   return matches;
+}
+
+/** 특정 핀(재료)을 사용하는 활성 메뉴 목록을 찾는다 (재료 지도 → 레시피 이동용). */
+export function matchMenusForStoragePin(
+  pin: StoragePin,
+  zone: StorageZone | undefined,
+  menus: MenuItem[],
+): MenuItem[] {
+  if (!zone) return [];
+  const list: MenuItem[] = [];
+  for (const menu of menus) {
+    if (menu.archived) continue;
+    if (matchRecipeStoragePins(menu, [zone], [pin]).length > 0) {
+      list.push(menu);
+    }
+  }
+  return list;
 }

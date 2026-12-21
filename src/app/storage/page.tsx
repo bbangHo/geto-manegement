@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useWiki } from "@/components/WikiProvider";
+import { matchMenusForStoragePin } from "@/lib/storage-match";
 import {
   clampPercent,
   nextPinColor,
@@ -55,7 +57,7 @@ interface StorageResponse {
 }
 
 export default function StoragePage() {
-  const { editUnlocked, authorName, showToast, uploadImage, addRevision } = useWiki();
+  const { data: wikiData, editUnlocked, authorName, showToast, uploadImage, addRevision } = useWiki();
 
   const [mode, setMode] = useState<StorageMode>("local");
   const [zones, setZones] = useState<StorageZone[]>([]);
@@ -209,6 +211,14 @@ export default function StoragePage() {
   const numbered = useMemo(() => zonePins.map((pin, i) => ({ pin, no: i + 1 })), [zonePins]);
 
   const selected = useMemo(() => pins.find((p) => p.id === selectedId) ?? null, [pins, selectedId]);
+  const selectedZone = useMemo(
+    () => (selected ? zones.find((z) => z.id === selected.zoneId) : undefined),
+    [zones, selected],
+  );
+  const selectedRelatedMenus = useMemo(
+    () => (selected ? matchMenusForStoragePin(selected, selectedZone, wikiData.menus) : []),
+    [selected, selectedZone, wikiData.menus],
+  );
 
   const normalizedQuery = normalizeStorageText(query);
   const matchesQuery = useCallback(
@@ -1035,6 +1045,31 @@ export default function StoragePage() {
                 </dd>
               </div>
             </dl>
+
+            {selectedRelatedMenus.length > 0 && (
+              <div className="mt-4 rounded-2xl border border-brand-100 bg-brand-50/50 p-3">
+                <p className="text-[11px] font-extrabold text-ink-700">
+                  📖 이 재료 쓰는 레시피 ({selectedRelatedMenus.length}개)
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {selectedRelatedMenus.slice(0, 12).map((m) => (
+                    <Link
+                      key={m.id}
+                      href={`/recipe/${m.id}`}
+                      className="inline-flex items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-xs font-bold text-ink-800 ring-1 ring-brand-200 transition hover:bg-brand-50 active:scale-95"
+                    >
+                      <span>{m.name}</span>
+                      <span className="text-[10px] text-brand-600">→</span>
+                    </Link>
+                  ))}
+                  {selectedRelatedMenus.length > 12 && (
+                    <span className="self-center px-1 text-[11px] font-semibold text-ink-400">
+                      외 {selectedRelatedMenus.length - 12}개
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
 
             {editUnlocked ? (
               <div className="mt-4 space-y-2">
