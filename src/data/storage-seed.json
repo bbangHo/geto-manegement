@@ -31,6 +31,22 @@
       "imageUrl": "/images/storage/ramen-cooker.jpg",
       "sortOrder": 4,
       "updatedAt": "2026-12-21T08:12:00.000Z"
+    },
+    {
+      "id": "zone-kitchen-upper-shelf",
+      "name": "주방 위 선반 (우동)",
+      "description": "어묵우동 등에 쓰는 우동다시·맛술·혼다시 위치",
+      "imageUrl": "/images/storage/kitchen-upper-shelf.jpg",
+      "sortOrder": 5,
+      "updatedAt": "2026-12-21T08:18:00.000Z"
+    },
+    {
+      "id": "zone-microwave-shelf",
+      "name": "전자레인지 & 양념 선반",
+      "description": "후레이크·우동건더기·깨·고춧가루·소금·겨자·핫도그 접시 위치",
+      "imageUrl": "/images/storage/microwave-shelf.jpg",
+      "sortOrder": 6,
+      "updatedAt": "2026-12-21T08:18:00.000Z"
     }
   ],
   "pins": [
@@ -606,6 +622,127 @@
       "y": 53.5,
       "color": "sky",
       "updatedAt": "2026-12-21T08:12:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-kus-1",
+      "zoneId": "zone-kitchen-upper-shelf",
+      "label": "혼다시",
+      "memo": "초록색 통 — 어묵우동 반스푼",
+      "x": 18.0,
+      "y": 54.0,
+      "color": "emerald",
+      "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-kus-2",
+      "zoneId": "zone-kitchen-upper-shelf",
+      "label": "우동다시",
+      "memo": "청수 우동다시 18배 농축 — 어묵우동 3",
+      "x": 34.0,
+      "y": 46.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-kus-3",
+      "zoneId": "zone-kitchen-upper-shelf",
+      "label": "맛술",
+      "memo": "청정원 맛술 — 어묵우동 1",
+      "x": 53.0,
+      "y": 48.0,
+      "color": "orange",
+      "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ms-1",
+      "zoneId": "zone-microwave-shelf",
+      "label": "갈릭후레이크",
+      "memo": "갈릭 핫도그 플레이팅 재료 (빨간 뚜껑)",
+      "x": 21.0,
+      "y": 57.0,
+      "color": "orange",
+      "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ms-2",
+      "zoneId": "zone-microwave-shelf",
+      "label": "우동 건더기",
+      "memo": "갈릭후레이크 뒤 투명 통 — 어묵우동 토핑",
+      "x": 24.0,
+      "y": 52.0,
+      "color": "emerald",
+      "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ms-3",
+      "zoneId": "zone-microwave-shelf",
+      "label": "깨",
+      "memo": "바구니 왼쪽 하얀 통",
+      "x": 31.0,
+      "y": 58.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ms-4",
+      "zoneId": "zone-microwave-shelf",
+      "label": "고춧가루",
+      "memo": "바구니 가운데 컵(빨간 스푼) — 어묵우동 등",
+      "x": 40.0,
+      "y": 60.0,
+      "color": "rose",
+      "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ms-5",
+      "zoneId": "zone-microwave-shelf",
+      "label": "소금",
+      "memo": "고춧가루 옆 컵(빨간 스푼)",
+      "x": 47.0,
+      "y": 60.0,
+      "color": "sky",
+      "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ms-6",
+      "zoneId": "zone-microwave-shelf",
+      "label": "양파 후레이크",
+      "memo": "전자레인지 위 — 어니언 핫도그 플레이팅 재료",
+      "x": 65.0,
+      "y": 45.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ms-7",
+      "zoneId": "zone-microwave-shelf",
+      "label": "겨자 (냉면용)",
+      "memo": "양파 후레이크 뒤쪽 보관",
+      "x": 69.0,
+      "y": 41.0,
+      "color": "violet",
+      "updatedAt": "2026-12-21T08:18:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-ms-8",
+      "zoneId": "zone-microwave-shelf",
+      "label": "핫도그 1회용 접시",
+      "memo": "전자레인지 위 오른쪽 종이 접시",
+      "x": 82.0,
+      "y": 46.0,
+      "color": "sky",
+      "updatedAt": "2026-12-21T08:18:00.000Z",
       "updatedBy": "초기 등록"
     }
   ]
