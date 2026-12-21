@@ -289,8 +289,85 @@ export default function StoragePage() {
     }
   };
 
+  // 기존 핀 위치 이동: 지도 탭 즉시 pin.update 로 새 좌표를 저장한다(별도 저장 버튼 없음).
+  const relocatePin = async (pin: StoragePin, x: number, y: number, draft?: EditorDraft) => {
+    if (busy) return;
+    if (!requireEdit()) {
+      setPicker(null);
+      return;
+    }
+    const label = (draft?.label ?? pin.label).trim() || pin.label;
+    const memo = (draft?.memo ?? pin.memo ?? "").trim();
+    const color = draft?.color ?? pin.color;
+    const zoneTitleForMove = zones.find((z) => z.id === pin.zoneId)?.name ?? currentZone?.name ?? "재료 지도";
+    setPicker(null);
+    setBusy(true);
+    try {
+      if (mode === "supabase") {
+        const res = await callApi("pin.update", { id: pin.id, label, memo, x, y, color, authorName });
+        if (!res.ok || !res.pin || !res.revision) {
+          showToast(res.error || "위치 저장에 실패했어요.", "error");
+          setEditor({ kind: "edit", pinId: pin.id, zoneId: pin.zoneId, x, y, label, memo, color });
+          return;
+        }
+        const savedPin = res.pin;
+        setPins((prev) => prev.map((p) => (p.id === savedPin.id ? savedPin : p)));
+        addRevision(res.revision);
+        setZoneId(pin.zoneId);
+        setEditor(null);
+        setSelectedId(null);
+        setJumpPinId(savedPin.id);
+        showToast("위치를 옮겼어요 📍");
+        return;
+      }
+
+      // 로컬 저장 모드
+      const now = new Date().toISOString();
+      const positionChanged = Math.abs(x - pin.x) > 0.05 || Math.abs(y - pin.y) > 0.05;
+      const textChanged = label !== pin.label || memo !== (pin.memo ?? "") || color !== pin.color;
+      const updatedPin: StoragePin = {
+        ...pin,
+        label,
+        memo: memo || null,
+        x,
+        y,
+        color,
+        updatedAt: now,
+        updatedBy: authorName,
+      };
+      const nextPins = pins.map((p) => (p.id === updatedPin.id ? updatedPin : p));
+      setPins(nextPins);
+      persistLocal(zones, nextPins);
+      const parts: string[] = [];
+      if (positionChanged) {
+        parts.push(`위치 (${Math.round(pin.x)}%, ${Math.round(pin.y)}%) → (${Math.round(x)}%, ${Math.round(y)}%)`);
+      }
+      if (label !== pin.label) parts.push(`이름 '${pin.label}' → '${label}'`);
+      if (memo !== (pin.memo ?? "")) parts.push("메모 변경");
+      if (color !== pin.color) parts.push("색상 변경");
+      addRevision(
+        localRevision({
+          entityId: pin.zoneId,
+          entityTitle: zoneTitleForMove,
+          action: positionChanged && !textChanged ? "위치 이동" : "저장 위치 수정",
+          authorName,
+          summary: `'${label}' 핀 ${parts.join(" · ") || "수정"}`,
+          snapshot: updatedPin,
+        }),
+      );
+      setZoneId(pin.zoneId);
+      setEditor(null);
+      setSelectedId(null);
+      setJumpPinId(updatedPin.id);
+      showToast("위치를 옮겼어요 📍");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const onPhotoClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (picker) {
+      if (busy) return;
       const rect = e.currentTarget.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       const x = clampPercent(((e.clientX - rect.left) / rect.width) * 100);
@@ -306,23 +383,16 @@ export default function StoragePage() {
           memo: "",
           color: nextPinColor(countInZone),
         });
+        setPicker(null);
       } else {
         const existing = pins.find((p) => p.id === picker.pinId);
         if (existing) {
-          const d = picker.draft;
-          setEditor({
-            kind: "edit",
-            pinId: existing.id,
-            zoneId: existing.zoneId,
-            x,
-            y,
-            label: d?.label ?? existing.label,
-            memo: d?.memo ?? (existing.memo ?? ""),
-            color: d?.color ?? existing.color,
-          });
+          // 기존 핀은 지도 터치 즉시 새 좌표로 저장(이름·메모 편집 중이면 그 값도 함께 반영)
+          void relocatePin(existing, x, y, picker.draft);
+        } else {
+          setPicker(null);
         }
       }
-      setPicker(null);
       setSelectedId(null);
       return;
     }
@@ -686,7 +756,9 @@ export default function StoragePage() {
             📍
           </span>
           <span className="min-w-0 flex-1 animate-pulse">
-            {picker.kind === "create" ? "사진에서 저장할 위치를 터치하세요." : "사진에서 새 위치를 터치하세요."}
+            {picker.kind === "create"
+              ? "사진에서 저장할 위치를 터치하세요."
+              : "사진에서 새 위치를 터치하면 바로 저장돼요."}
           </span>
           <button
             type="button"
