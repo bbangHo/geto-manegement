@@ -45,6 +45,9 @@ function GuideInner() {
   const [saving, setSaving] = useState(false);
   const [busyImage, setBusyImage] = useState(false);
   const [error, setError] = useState("");
+  const [feedbackText, setFeedbackText] = useState("");
+  const [submittingFeedback, setSubmittingFeedback] = useState(false);
+  const [feedbackNotice, setFeedbackNotice] = useState("");
   const camRef = useRef<HTMLInputElement>(null);
   const albumRef = useRef<HTMLInputElement>(null);
 
@@ -175,6 +178,32 @@ function GuideInner() {
     const ordered = [...guidelines];
     [ordered[activeIndex], ordered[target]] = [ordered[target], ordered[activeIndex]];
     await reorderGuidelines(ordered, active.title);
+  };
+
+  const onSubmitFeedback = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!active) return;
+    if (!editUnlocked) {
+      requestUnlock();
+      return;
+    }
+    const text = feedbackText.trim();
+    if (!text) return;
+    setSubmittingFeedback(true);
+    setFeedbackNotice("");
+    const now = new Date();
+    const mm = now.getMonth() + 1;
+    const dd = now.getDate();
+    const who = authorName || "알바생";
+    const placeholder = "- *(아직 등록된 건의가 없습니다. 첫 번째 의견을 남겨 주세요!)*";
+    const baseContent = active.content.replace(placeholder, "").trimEnd();
+    const nextContent = `${baseContent}\n- **[${who} · ${mm}/${dd}]** ${text}`.trim();
+    const ok = await saveGuideline({ ...active, content: nextContent }, { isNew: false, summary: `기능 건의 추가: ${text.slice(0, 24)}` });
+    if (ok) {
+      setFeedbackText("");
+      setFeedbackNotice("💡 의견이 바로 등록되었어요!");
+    }
+    setSubmittingFeedback(false);
   };
 
   const inputCls =
@@ -357,6 +386,34 @@ function GuideInner() {
           )}
 
           <div className="p-4 sm:p-5">
+            {active.id === "feature-requests" && (
+              <form onSubmit={onSubmitFeedback} className="mb-5 rounded-2xl border border-amber-200 bg-amber-50/60 p-3.5 sm:p-4">
+                <label htmlFor="feature-feedback-input" className="block text-xs font-extrabold text-ink-900">
+                  💡 의견 바로 남기기
+                </label>
+                <p className="mt-0.5 text-[11px] font-medium text-ink-500">
+                  새 가이드라인을 누를 필요 없이 여기에 적고 등록하면 아래 목록에 바로 올라가요.
+                </p>
+                <textarea
+                  id="feature-feedback-input"
+                  rows={2}
+                  value={feedbackText}
+                  onChange={(e) => setFeedbackText(e.target.value)}
+                  placeholder="예: 냉장고 핀에 유통기한 메모 칸도 있으면 좋겠어요"
+                  className={`${inputCls} mt-2.5`}
+                />
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-emerald-700">{feedbackNotice}</span>
+                  <button
+                    type="submit"
+                    disabled={submittingFeedback || (editUnlocked && !feedbackText.trim())}
+                    className="rounded-xl bg-brand-500 px-4 py-2 text-xs font-bold text-white shadow-sm transition active:scale-95 disabled:opacity-50"
+                  >
+                    {!editUnlocked ? "🔒 PIN 풀고 등록" : submittingFeedback ? "등록 중…" : "💡 건의 등록"}
+                  </button>
+                </div>
+              </form>
+            )}
             <GuidelineMarkdown content={active.content} />
           </div>
         </article>
