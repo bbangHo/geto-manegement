@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Avatar } from "@/components/Avatar";
+import { usePokemonPresence } from "@/components/PokemonPresence";
 import { useWiki } from "@/components/WikiProvider";
 import { computeContributors } from "@/lib/contributors";
 import { categoryEmoji, normalize, relativeTime, won } from "@/lib/format";
@@ -62,6 +63,13 @@ const HUB_ITEMS = [
     desc: "위키를 함께 채운 알바생 랭킹",
     iconCls: "bg-amber-50 text-amber-600 ring-amber-100",
   },
+  {
+    href: "/pokemon",
+    icon: "🔴",
+    title: "포켓몬 도감",
+    desc: "랜덤 출몰 · 선착순 포획 · 공용 도감",
+    iconCls: "bg-rose-50 text-rose-600 ring-rose-100",
+  },
 ];
 
 function matchesQuery(m: MenuItem, q: string): boolean {
@@ -89,6 +97,7 @@ function matchesQuery(m: MenuItem, q: string): boolean {
 
 export default function HomePage() {
   const { data, editUnlocked, showToast } = useWiki();
+  const { wildCount } = usePokemonPresence();
   const router = useRouter();
   const [q, setQ] = useState("");
   const [showCategories, setShowCategories] = useState(false);
@@ -213,8 +222,13 @@ export default function HomePage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex flex-col gap-2 rounded-3xl bg-white p-3.5 shadow-card ring-1 ring-ink-100/60 transition hover:shadow-lg active:scale-[0.98]"
+                  className="relative flex flex-col gap-2 rounded-3xl bg-white p-3.5 shadow-card ring-1 ring-ink-100/60 transition hover:shadow-lg active:scale-[0.98]"
                 >
+                  {item.href === "/pokemon" && wildCount > 0 && (
+                    <span className="absolute right-2.5 top-2.5 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 ring-1 ring-emerald-200">
+                      🌿 야생 {wildCount}마리
+                    </span>
+                  )}
                   <span
                     className={`flex h-11 w-11 items-center justify-center rounded-2xl text-2xl ring-1 ${item.iconCls}`}
                     aria-hidden

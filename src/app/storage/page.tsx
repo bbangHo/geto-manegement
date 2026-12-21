@@ -53,6 +53,7 @@ interface StorageResponse {
   pin?: StoragePin;
   zone?: StorageZone;
   revision?: Revision;
+  bonus?: { granted?: boolean; balls?: number };
   id?: string;
 }
 
@@ -328,7 +329,7 @@ export default function StoragePage() {
         setEditor(null);
         setSelectedId(null);
         setJumpPinId(savedPin.id);
-        showToast("위치를 옮겼어요 📍");
+        showToast(res.bonus?.granted ? "위치를 옮겼어요 📍 🔴 수정 보너스! 몬스터볼 +1" : "위치를 옮겼어요 📍");
         return;
       }
 
@@ -460,11 +461,11 @@ export default function StoragePage() {
         setEditor(null);
         setPicker(null);
         setSelectedId(savedPin.id);
-        showToast(
+        const pinSavedMsg =
           editor.kind === "create"
             ? `'${label}' 핀을 추가했어요! 기여자 명예의 전당에 반영됐어요 ✨`
-            : `'${label}' 핀을 저장했어요. 기여자 명예의 전당에 반영됐어요 ✨`,
-        );
+            : `'${label}' 핀을 저장했어요. 기여자 명예의 전당에 반영됐어요 ✨`;
+        showToast(res.bonus?.granted ? `${pinSavedMsg} 🔴 수정 보너스! 몬스터볼 +1` : pinSavedMsg);
         return;
       }
 
@@ -556,6 +557,7 @@ export default function StoragePage() {
     if (busy) return;
     if (!requireEdit()) return;
     setBusy(true);
+    let bonusGranted = false;
     try {
       if (mode === "supabase") {
         const res = await callApi("pin.delete", { id: pin.id, authorName });
@@ -563,6 +565,7 @@ export default function StoragePage() {
           showToast(res.error || "삭제에 실패했어요.", "error");
           return;
         }
+        bonusGranted = Boolean(res.bonus?.granted);
         setPins((prev) => prev.filter((p) => p.id !== pin.id));
         addRevision(res.revision);
       } else {
@@ -583,7 +586,10 @@ export default function StoragePage() {
       setSelectedId(null);
       setEditor(null);
       setConfirmDelete(false);
-      showToast(`'${pin.label}' 핀을 삭제했어요.`, "info");
+      showToast(
+        bonusGranted ? `'${pin.label}' 핀을 삭제했어요. 🔴 수정 보너스! 몬스터볼 +1` : `'${pin.label}' 핀을 삭제했어요.`,
+        "info",
+      );
     } finally {
       setBusy(false);
     }
@@ -624,6 +630,7 @@ export default function StoragePage() {
       return;
     }
     setBusy(true);
+    let zoneBonusGranted = false;
     try {
       const imageUrl = await uploadImage(zoneFile, "storage");
       if (!imageUrl) return;
@@ -634,6 +641,7 @@ export default function StoragePage() {
           showToast(res.error || "구역 추가에 실패했어요.", "error");
           return;
         }
+        zoneBonusGranted = Boolean(res.bonus?.granted);
         const newZone = res.zone;
         setZones((prev) => [...prev, newZone].sort((a, b) => a.sortOrder - b.sortOrder));
         setZoneId(newZone.id);
@@ -670,7 +678,9 @@ export default function StoragePage() {
       setZoneFile(null);
       setZonePreview(null);
       setQuery("");
-      showToast(`'${name}' 구역을 추가했어요! 📷`);
+      showToast(
+        zoneBonusGranted ? `'${name}' 구역을 추가했어요! 📷 🔴 수정 보너스! 몬스터볼 +1` : `'${name}' 구역을 추가했어요! 📷`,
+      );
     } finally {
       setBusy(false);
     }

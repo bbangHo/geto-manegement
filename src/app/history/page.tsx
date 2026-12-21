@@ -12,7 +12,7 @@ import { requestUnlock } from "@/lib/ui";
 
 function actionTone(action: string): string {
   if (action.includes("삭제")) return "bg-rose-50 text-rose-700 ring-rose-200";
-  if (action.includes("되돌리기")) return "bg-violet-50 text-violet-700 ring-violet-200";
+  if (action.includes("복구") || action.includes("되돌리기")) return "bg-violet-50 text-violet-700 ring-violet-200";
   if (action.includes("추가")) return "bg-emerald-50 text-emerald-700 ring-emerald-200";
   if (action.includes("순서")) return "bg-sky-50 text-sky-700 ring-sky-200";
   if (action.includes("사진")) return "bg-amber-50 text-amber-700 ring-amber-200";
@@ -86,8 +86,8 @@ function HistoryInner() {
     const res = await restoreRevision(r.id);
     setBusyId(null);
     setConfirmId(null);
-    if (res.ok) showToast(`'${r.entityTitle}'을(를) '${r.action}' 시점으로 되돌렸어요. ↺`);
-    else showToast(res.error || "되돌리기에 실패했어요.", "error");
+    if (res.ok) showToast(`'${r.entityTitle}'을(를) ${r.authorName}님의 ${r.createdAt} 버전으로 복구했어요. 복구 기록도 역사에 남았어요.`);
+    else showToast(res.error || "버전 복구에 실패했어요.", "error");
   };
 
   return (
@@ -199,7 +199,7 @@ function HistoryInner() {
                           disabled={busyId === r.id}
                           className="rounded-lg bg-violet-50 px-2.5 py-1.5 text-[11px] font-bold text-violet-700 ring-1 ring-violet-200 active:scale-95 disabled:opacity-50"
                         >
-                          ↺ 이 시점으로 되돌리기
+                          ↩️ 이 버전으로 되돌리기
                         </button>
                       ) : (
                         <button
@@ -207,7 +207,7 @@ function HistoryInner() {
                           onClick={() => requestUnlock()}
                           className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[11px] font-bold text-ink-400 ring-1 ring-ink-200 active:scale-95"
                         >
-                          🔒 되돌리기
+                          🔒 버전 복구
                         </button>
                       )}
                     </div>
@@ -216,7 +216,7 @@ function HistoryInner() {
                   {confirming && (
                     <div className="mt-2 flex flex-wrap items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2.5">
                       <p className="min-w-0 flex-1 text-[11px] font-semibold leading-relaxed text-violet-800">
-                        <b>{authorName || "내"}</b> 이름으로 이 시점의 내용을 복원할까요? 현재 내용은 역사에 남아 있어요.
+                        <b>{authorName || "내"}</b> 이름으로 이 버전의 내용을 복구할까요? 복구한 사실과 이전 버전은 모두 역사에 그대로 남아요.
                       </p>
                       <button type="button" onClick={() => setConfirmId(null)} className="rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-bold text-ink-500 ring-1 ring-ink-200">
                         취소

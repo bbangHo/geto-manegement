@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
+import { readSessionToken, SESSION_COOKIE } from "@/lib/auth";
+import { grantPokemonBonus } from "@/lib/pokemon-server";
 import { getAdminClient, hasServiceRoleKey, isSupabaseConfigured } from "@/lib/supabase";
 import type { Guideline, MenuItem, Revision } from "@/lib/types";
 
@@ -10,7 +11,7 @@ export const dynamic = "force-dynamic";
 type Payload = Record<string, unknown>;
 
 function unauthorized() {
-  return NextResponse.json({ ok: false, error: "편집 잠금이 해제되지 않았습니다. PIN을 먼저 입력해 주세요." }, { status: 401 });
+  return NextResponse.json({ ok: false, error: "로그인이 필요해요. 닉네임과 개인 비밀번호로 로그인해 주세요." }, { status: 401 });
 }
 
 function menuRow(menu: MenuItem) {
@@ -87,8 +88,9 @@ async function insertRevision(sb: ReturnType<typeof getAdminClient>, rev: Omit<R
 }
 
 export async function POST(req: NextRequest) {
-  const token = req.cookies.get(SESSION_COOKIE)?.value;
-  if (!verifySessionToken(token)) return unauthorized();
+  const session = readSessionToken(req.cookies.get(SESSION_COOKIE)?.value);
+  if (!session || !session.name) return unauthorized();
+  const authorName = session.name; // 서버 세션에 서명된 닉네임만 신뢰한다
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ ok: false, error: "local-mode" }, { status: 409 });
   }
@@ -107,13 +109,17 @@ export async function POST(req: NextRequest) {
   }
   const action = body.action;
   const payload = body.payload ?? {};
+  const claimedName = typeof payload.authorName === "string" ? payload.authorName.trim() : "";
+  if (claimedName && claimedName !== authorName) {
+    return NextResponse.json({ ok: false, error: "로그인한 닉네임과 일치하지 않습니다." }, { status: 403 });
+  }
   const sb = getAdminClient();
 
   try {
     switch (action) {
       case "menu.save": {
         const menu = payload.menu as MenuItem;
-        const authorName = String(payload.authorName ?? "").trim();
+        const authorName = session.name;
         const summary = payload.summary ? String(payload.summary) : null;
         const photoCount = Math.max(0, Number(payload.photoCount ?? 0));
         if (!menu?.id || !menu?.name) return NextResponse.json({ ok: false, error: "메뉴 데이터가 올바르지 않습니다." }, { status: 400 });
@@ -131,12 +137,13 @@ export async function POST(req: NextRequest) {
           summary,
           snapshot: saved,
         });
-        return NextResponse.json({ ok: true, menu: saved, revision });
+        const bonus = await grantPokemonBonus(authorName, "recipe");
+        return NextResponse.json({ ok: true, menu: saved, revision, bonus });
       }
 
       case "guideline.save": {
         const guideline = payload.guideline as Guideline;
-        const authorName = String(payload.authorName ?? "").trim();
+        const authorName = session.name;
         const summary = payload.summary ? String(payload.summary) : null;
         const isNew = Boolean(payload.isNew);
         if (!guideline?.id || !guideline?.title) return NextResponse.json({ ok: false, error: "가이드라인 데이터가 올바르지 않습니다." }, { status: 400 });
@@ -154,32 +161,37 @@ export async function POST(req: NextRequest) {
           summary,
           snapshot: saved,
         });
-        return NextResponse.json({ ok: true, guideline: saved, revision });
+        const bonus = await grantPokemonBonus(authorName, "other");
+        return NextResponse.json({ ok: true, guideline: saved, revision, bonus });
       }
 
       case "guideline.delete": {
         const id = String(payload.id ?? "");
         const title = String(payload.title ?? "");
-        const authorName = String(payload.authorName ?? "").trim();
-        const snapshot = payload.guideline as Guideline | undefined;
+        const authorName = session.name;
+        // 삭제 직전 전체 객체를 스냅샷으로 보관 → 역사에서 원클릭 복구 가능 (append-only)
+        const { data: existingRow } = await sb.from("guidelines").select("data").eq("id", id).maybeSingle();
+        const existingData = (existingRow as { data?: Guideline } | null)?.data;
+        const snapshot = (payload.guideline as Guideline | undefined) ?? existingData ?? { id, title };
         const { error } = await sb.from("guidelines").delete().eq("id", id);
         if (error) throw error;
         const revision = await insertRevision(sb, {
           entityType: "guideline",
           entityId: id,
-          entityTitle: title,
+          entityTitle: title || snapshot.title || id,
           action: "가이드라인 삭제",
           authorName,
           photoCount: 0,
           summary: String(payload.summary ?? "") || null,
-          snapshot: snapshot ?? { id, title },
+          snapshot,
         });
-        return NextResponse.json({ ok: true, revision });
+        const bonus = await grantPokemonBonus(authorName, "other");
+        return NextResponse.json({ ok: true, revision, bonus });
       }
 
       case "guideline.reorder": {
         const guidelines = (payload.guidelines as Guideline[]) ?? [];
-        const authorName = String(payload.authorName ?? "").trim();
+        const authorName = session.name;
         const rows = guidelines.map((g, i) => guidelineRow({ ...g, sortOrder: i + 1 }).row);
         const { error } = await sb.from("guidelines").upsert(rows, { onConflict: "id" });
         if (error) throw error;
@@ -193,52 +205,88 @@ export async function POST(req: NextRequest) {
           summary: guidelines.map((g) => g.title).join(" → "),
           snapshot: guidelines,
         });
-        return NextResponse.json({ ok: true, revisions: rows.map((r) => r.data as Guideline), revision });
+        const bonus = await grantPokemonBonus(authorName, "other");
+        return NextResponse.json({ ok: true, revisions: rows.map((r) => r.data as Guideline), revision, bonus });
       }
 
       case "revision.restore": {
+        // append-only 버전 복구: 이전 스냅샷은 절대 지우지 않고, 복구 행위 자체도 새 revision 으로 남긴다.
         const revisionId = String(payload.revisionId ?? "");
-        const authorName = String(payload.authorName ?? "").trim();
-        if (!authorName) return NextResponse.json({ ok: false, error: "닉네임이 필요합니다." }, { status: 400 });
+        const authorName = session.name;
         const { data: revRow, error: revErr } = await sb.from("revisions").select("*").eq("id", revisionId).single();
         if (revErr || !revRow) return NextResponse.json({ ok: false, error: "해당 역사를 찾을 수 없습니다." }, { status: 404 });
+        const rev = revRow as {
+          entity_type?: string;
+          entity_id?: string;
+          action?: string;
+          author_name?: string;
+          created_at?: string;
+          snapshot?: unknown;
+        };
+        const auditSummary = `${String(rev.author_name ?? "")}님의 ${String(rev.created_at ?? "")} 버전으로 복구`;
 
-        if (revRow.entity_type === "menu") {
-          const snapshot = revRow.snapshot as MenuItem;
+        if (rev.entity_type === "menu") {
+          const snapshot = rev.snapshot as MenuItem;
           if (!snapshot?.id) return NextResponse.json({ ok: false, error: "복원할 스냅샷이 없습니다." }, { status: 400 });
-          const { row, menu: saved } = menuRow({ ...snapshot, archived: Boolean(snapshot.archived) });
+          const { row, menu: saved } = menuRow({ ...snapshot, archived: Boolean(snapshot.archived), authorName });
           const { error } = await sb.from("menus").upsert(row, { onConflict: "id" });
           if (error) throw error;
           const revision = await insertRevision(sb, {
             entityType: "menu",
             entityId: saved.id,
             entityTitle: saved.name,
-            action: "되돌리기",
+            action: "버전 복구",
             authorName,
             photoCount: 0,
-            summary: `'${String(revRow.action ?? "이전 편집")}' 시점으로 복원`,
+            summary: auditSummary,
             snapshot: saved,
           });
-          return NextResponse.json({ ok: true, entityType: "menu", entity: saved, revision });
+          const bonus = await grantPokemonBonus(authorName, "recipe");
+          return NextResponse.json({ ok: true, entityType: "menu", mode: "single", entity: saved, revision, bonus });
         }
 
-        if (revRow.entity_type === "guideline" && revRow.entity_id !== "order") {
-          const snapshot = revRow.snapshot as Guideline;
+        if (rev.entity_type === "guideline" && rev.entity_id === "order") {
+          const list = rev.snapshot as Guideline[];
+          if (!Array.isArray(list) || list.length === 0) {
+            return NextResponse.json({ ok: false, error: "복원할 스냅샷이 없습니다." }, { status: 400 });
+          }
+          const restored = list.map((g, i) => ({ ...g, sortOrder: i + 1 }));
+          const rows = restored.map((g) => guidelineRow(g).row);
+          const { error } = await sb.from("guidelines").upsert(rows, { onConflict: "id" });
+          if (error) throw error;
+          const revision = await insertRevision(sb, {
+            entityType: "guideline",
+            entityId: "order",
+            entityTitle: "가이드라인 순서",
+            action: "버전 복구",
+            authorName,
+            photoCount: 0,
+            summary: auditSummary,
+            snapshot: restored,
+          });
+          const bonus = await grantPokemonBonus(authorName, "other");
+          return NextResponse.json({ ok: true, entityType: "guideline", mode: "order", guidelines: restored, revision, bonus });
+        }
+
+        if (rev.entity_type === "guideline") {
+          const snapshot = rev.snapshot as Guideline;
           if (!snapshot?.id) return NextResponse.json({ ok: false, error: "복원할 스냅샷이 없습니다." }, { status: 400 });
-          const { row, guideline: saved } = guidelineRow(snapshot);
+          // 삭제됐던 가이드라인이면 upsert 로 다시 복구된다.
+          const { row, guideline: saved } = guidelineRow({ ...snapshot, authorName });
           const { error } = await sb.from("guidelines").upsert(row, { onConflict: "id" });
           if (error) throw error;
           const revision = await insertRevision(sb, {
             entityType: "guideline",
             entityId: saved.id,
             entityTitle: saved.title,
-            action: "되돌리기",
+            action: "버전 복구",
             authorName,
             photoCount: 0,
-            summary: `'${String(revRow.action ?? "이전 편집")}' 시점으로 복원`,
+            summary: auditSummary,
             snapshot: saved,
           });
-          return NextResponse.json({ ok: true, entityType: "guideline", entity: saved, revision });
+          const bonus = await grantPokemonBonus(authorName, "other");
+          return NextResponse.json({ ok: true, entityType: "guideline", mode: "single", entity: saved, revision, bonus });
         }
 
         return NextResponse.json({ ok: false, error: "이 역사는 되돌릴 수 없습니다." }, { status: 400 });

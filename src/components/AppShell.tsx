@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { OPEN_UNLOCK_EVENT } from "@/lib/ui";
 import { Avatar } from "./Avatar";
 import { EditUnlockModal } from "./EditUnlockModal";
+import { usePokemonPresence } from "./PokemonPresence";
 import { useWiki } from "./WikiProvider";
 
 const TABS = [
@@ -14,6 +15,7 @@ const TABS = [
   { href: "/storage", label: "재료 지도", icon: "📍" },
   { href: "/guide", label: "가이드", icon: "📋" },
   { href: "/contributors", label: "기여자", icon: "🏆" },
+  { href: "/pokemon", label: "포켓몬", icon: "🔴" },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -24,6 +26,7 @@ function isActive(pathname: string, href: string) {
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/";
   const { editUnlocked, authorName, lock, toast, hydrated, data } = useWiki();
+  const { wildCount } = usePokemonPresence();
   const [modal, setModal] = useState<null | "unlock" | "name">(null);
   const [accountOpen, setAccountOpen] = useState(false);
   const promptedNameRef = useRef(false);
@@ -79,6 +82,11 @@ export function AppShell({ children }: { children: ReactNode }) {
                 >
                   <span className="mr-1">{t.icon}</span>
                   {t.label}
+                  {t.href === "/pokemon" && wildCount > 0 && (
+                    <span className="ml-1 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-700 ring-1 ring-emerald-200">
+                      🌿 야생 {wildCount}
+                    </span>
+                  )}
                 </Link>
               );
             })}
@@ -172,20 +180,25 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* 모바일 하단 탭 바 */}
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-100 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-float backdrop-blur-md md:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-5">
+        <div className="mx-auto grid max-w-lg" style={{ gridTemplateColumns: `repeat(${TABS.length}, minmax(0, 1fr))` }}>
           {TABS.map((t) => {
             const active = isActive(pathname, t.href);
             return (
               <Link
                 key={t.href}
                 href={t.href}
-                className={`relative flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-bold transition ${
+                className={`relative flex flex-col items-center gap-0.5 whitespace-nowrap py-2.5 text-[10px] font-bold transition ${
                   active ? "text-brand-600" : "text-ink-400"
                 }`}
               >
                 {active && <span className="absolute top-0 h-0.5 w-7 rounded-full bg-brand-500" aria-hidden />}
-                <span className={`text-xl leading-none transition ${active ? "scale-110" : ""}`} aria-hidden>
+                <span className={`relative text-xl leading-none transition ${active ? "scale-110" : ""}`} aria-hidden>
                   {t.icon}
+                  {t.href === "/pokemon" && wildCount > 0 && (
+                    <span className="absolute -right-2.5 -top-1.5 rounded-full bg-emerald-500 px-1 text-[9px] font-extrabold leading-4 text-white">
+                      {wildCount}
+                    </span>
+                  )}
                 </span>
                 {t.label}
               </Link>

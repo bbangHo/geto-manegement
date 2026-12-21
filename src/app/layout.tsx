@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
+import { PokemonPresenceProvider } from "@/components/PokemonPresence";
 import { WikiProvider } from "@/components/WikiProvider";
 import { getInitialWikiData } from "@/lib/serverData";
 
@@ -30,7 +31,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="ko">
       <body>
         <WikiProvider initialData={initialData}>
-          <AppShell>{children}</AppShell>
+          <PokemonPresenceProvider>
+            <AppShell>{children}</AppShell>
+          </PokemonPresenceProvider>
         </WikiProvider>
       </body>
     </html>

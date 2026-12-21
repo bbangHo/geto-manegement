@@ -83,3 +83,52 @@ textarea {
 .animate-shake {
   animation: tp-shake 0.25s ease-in-out;
 }
+
+/* ── 포켓몬 도감 연출 ─────────────────────────────────────────────── */
+@keyframes pk-idle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.pk-idle-float {
+  animation: pk-idle-float 2.4s ease-in-out infinite;
+}
+
+@keyframes pk-ball-shake {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  15% { transform: rotate(-18deg) translateY(-10px); }
+  30% { transform: rotate(16deg) translateY(0); }
+  45% { transform: rotate(-14deg) translateY(-8px); }
+  60% { transform: rotate(14deg) translateY(0); }
+  75% { transform: rotate(-10deg) translateY(-5px); }
+  90% { transform: rotate(8deg) translateY(0); }
+}
+.pk-ball-shake {
+  display: inline-block;
+  animation: pk-ball-shake 1s ease-in-out infinite;
+}
+
+@keyframes pk-card-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-6px) scale(1.03); }
+}
+.pk-card-bounce {
+  animation: pk-card-bounce 0.45s ease-in-out infinite;
+}
+
+@keyframes pk-pop {
+  0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(1.12) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.pk-pop {
+  display: inline-flex;
+  animation: pk-pop 0.42s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+@keyframes pk-glow {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(16, 185, 129, 0); }
+}
+.pk-glow {
+  animation: pk-glow 0.9s ease-out 2;
+}

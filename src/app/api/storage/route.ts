@@ -1,7 +1,8 @@
 import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import storageSeed from "@/data/storage-seed.json";
-import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
+import { readSessionToken, SESSION_COOKIE } from "@/lib/auth";
+import { grantPokemonBonus } from "@/lib/pokemon-server";
 import {
   clampPercent,
   STORAGE_COLORS,
@@ -91,7 +92,7 @@ function mapPin(r: PinRow): StoragePin {
 
 function unauthorized() {
   return NextResponse.json(
-    { ok: false, error: "편집 잠금이 해제되지 않았습니다. PIN을 먼저 입력해 주세요." },
+    { ok: false, error: "로그인이 필요해요. 닉네임과 개인 비밀번호로 로그인해 주세요." },
     { status: 401 },
   );
 }
@@ -183,8 +184,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const token = req.cookies.get(SESSION_COOKIE)?.value;
-  if (!verifySessionToken(token)) return unauthorized();
+  const session = readSessionToken(req.cookies.get(SESSION_COOKIE)?.value);
+  if (!session || !session.name) return unauthorized();
+  const sessionAuthor = session.name; // 서버 세션에 서명된 닉네임만 신뢰
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ ok: false, error: "local-mode" }, { status: 409 });
   }
@@ -203,6 +205,10 @@ export async function POST(req: NextRequest) {
   }
   const action = body.action;
   const payload = body.payload ?? {};
+  const claimedAuthor = cleanAuthor(payload.authorName);
+  if (claimedAuthor && claimedAuthor !== sessionAuthor) {
+    return NextResponse.json({ ok: false, error: "로그인한 닉네임과 일치하지 않습니다." }, { status: 403 });
+  }
   const sb = getAdminClient();
 
   async function loadZone(zoneId: string): Promise<StorageZone | null> {
@@ -227,7 +233,7 @@ export async function POST(req: NextRequest) {
   try {
     switch (action) {
       case "pin.create": {
-        const authorName = cleanAuthor(payload.authorName);
+        const authorName = sessionAuthor;
         if (!authorName) return NextResponse.json({ ok: false, error: "닉네임이 필요합니다." }, { status: 400 });
         const zoneId = String(payload.zoneId ?? "");
         const zone = await loadZone(zoneId);
@@ -263,11 +269,12 @@ export async function POST(req: NextRequest) {
           summary: `'${label}' 핀 추가 (${Math.round(x)}%, ${Math.round(y)}%)`,
           snapshot: pin,
         });
-        return NextResponse.json({ ok: true, pin, revision });
+        const bonus = await grantPokemonBonus(authorName, "other");
+        return NextResponse.json({ ok: true, pin, revision, bonus });
       }
 
       case "pin.update": {
-        const authorName = cleanAuthor(payload.authorName);
+        const authorName = sessionAuthor;
         if (!authorName) return NextResponse.json({ ok: false, error: "닉네임이 필요합니다." }, { status: 400 });
         const id = String(payload.id ?? "");
         const existing = await loadPin(id);
@@ -318,11 +325,12 @@ export async function POST(req: NextRequest) {
           summary: `'${label}' 핀 ${parts.join(" · ") || "수정"}`,
           snapshot: updated,
         });
-        return NextResponse.json({ ok: true, pin: updated, revision });
+        const bonus = await grantPokemonBonus(authorName, "other");
+        return NextResponse.json({ ok: true, pin: updated, revision, bonus });
       }
 
       case "pin.delete": {
-        const authorName = cleanAuthor(payload.authorName);
+        const authorName = sessionAuthor;
         if (!authorName) return NextResponse.json({ ok: false, error: "닉네임이 필요합니다." }, { status: 400 });
         const id = String(payload.id ?? "");
         const existing = await loadPin(id);
@@ -338,11 +346,12 @@ export async function POST(req: NextRequest) {
           summary: `'${existing.label}' 핀 삭제`,
           snapshot: existing,
         });
-        return NextResponse.json({ ok: true, id, revision });
+        const bonus = await grantPokemonBonus(authorName, "other");
+        return NextResponse.json({ ok: true, id, revision, bonus });
       }
 
       case "zone.create": {
-        const authorName = cleanAuthor(payload.authorName);
+        const authorName = sessionAuthor;
         if (!authorName) return NextResponse.json({ ok: false, error: "닉네임이 필요합니다." }, { status: 400 });
         const name = cleanLabel(payload.name);
         if (!name) return NextResponse.json({ ok: false, error: "구역 이름을 입력해 주세요." }, { status: 400 });
@@ -379,7 +388,8 @@ export async function POST(req: NextRequest) {
           summary: `새 구역 '${name}' 사진 추가`,
           snapshot: zone,
         });
-        return NextResponse.json({ ok: true, zone, revision });
+        const bonus = await grantPokemonBonus(authorName, "other");
+        return NextResponse.json({ ok: true, zone, revision, bonus });
       }
 
       default:
