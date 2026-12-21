@@ -775,8 +775,12 @@ export default function StoragePage() {
                         )}
                       </span>
                       <span
-                        className={`mt-0.5 max-w-[84px] truncate rounded-md bg-ink-900/80 px-1.5 py-0.5 text-[10px] font-bold leading-tight text-white shadow backdrop-blur-sm sm:max-w-[96px] ${
-                          isSelected || highlighted || !denseZone ? "flex" : "hidden group-hover:flex group-focus-visible:flex"
+                        className={`mt-0.5 truncate rounded shadow-sm ${
+                          isSelected || highlighted
+                            ? "max-w-[180px] bg-ink-900/90 px-2 py-0.5 text-[11px] font-extrabold leading-tight text-white backdrop-blur-sm"
+                            : denseZone
+                              ? "max-w-[68px] bg-white/95 px-1.5 py-0.5 text-[10px] font-bold leading-tight text-ink-800 ring-1 ring-ink-900/10"
+                              : "max-w-[84px] rounded-md bg-ink-900/80 px-1.5 py-0.5 text-[10px] font-bold leading-tight text-white backdrop-blur-sm sm:max-w-[96px]"
                         }`}
                       >
                         {pin.label}
