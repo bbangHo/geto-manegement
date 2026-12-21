@@ -37,6 +37,28 @@ export function GuidelineMarkdown({ content }: { content: string }) {
       i++;
       continue;
     }
+    if (line.startsWith("### ")) {
+      blocks.push(
+        <h4 key={`h4-${key++}`} className="mb-1.5 mt-4 text-sm font-extrabold text-ink-800">
+          {inline(line.slice(4), `h4${key}`)}
+        </h4>,
+      );
+      i++;
+      continue;
+    }
+    const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if (imgMatch) {
+      const [, alt, src] = imgMatch;
+      blocks.push(
+        <figure key={`fig-${key++}`} className="my-3 overflow-hidden rounded-2xl bg-ink-50 ring-1 ring-ink-100">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt || "가이드 사진"} className="max-h-[420px] w-full bg-white object-contain" loading="lazy" />
+          {alt && <figcaption className="px-3 py-2 text-center text-xs font-semibold leading-relaxed text-ink-500">{alt}</figcaption>}
+        </figure>,
+      );
+      i++;
+      continue;
+    }
     if (line.startsWith("> ")) {
       const quote: string[] = [];
       while (i < lines.length && lines[i].trim().startsWith("> ")) {
@@ -94,7 +116,7 @@ export function GuidelineMarkdown({ content }: { content: string }) {
     i++;
     while (i < lines.length) {
       const next = lines[i].trim();
-      if (!next || next.startsWith("## ") || next.startsWith("> ") || next.startsWith("- ") || /^\d+\.\s/.test(next)) break;
+      if (!next || next.startsWith("## ") || next.startsWith("### ") || next.startsWith("> ") || next.startsWith("- ") || next.startsWith("![") || /^\d+\.\s/.test(next)) break;
       para.push(next);
       i++;
     }

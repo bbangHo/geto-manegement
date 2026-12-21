@@ -186,7 +186,7 @@ function GuideInner() {
       <div className="mb-3 flex items-end justify-between gap-2">
         <div>
           <h1 className="text-xl font-extrabold tracking-tight text-ink-900">📋 일 전반 가이드라인</h1>
-          <p className="mt-0.5 text-xs font-semibold text-ink-500">우선순위·주의사항·마감·재료·기준선·기기·FAQ</p>
+          <p className="mt-0.5 text-xs font-semibold text-ink-500">우선순위·주의사항·마감·재료·기준선·그릇·시럽·기기·FAQ</p>
         </div>
         {editUnlocked ? (
           <button type="button" onClick={startNew} className="shrink-0 rounded-xl bg-brand-500 px-3.5 py-2 text-xs font-bold text-white shadow-sm active:scale-95">

@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T05:35:46.825221+00:00",
+  "generatedAt": "2026-12-21T07:45:24.213087+00:00",
   "store": {
     "name": "게토(GETO) 피시방",
     "title": "알바 가이드 & 레시피 위키",
     "tagline": "신규 알바생을 위한 모바일 위키"
   },
   "stats": {
-    "activeMenus": 156,
+    "activeMenus": 157,
     "excludedInactive": 13,
     "imageMatched": 155,
     "imageStats": {
@@ -17,12 +17,12 @@
       "none": 1
     },
     "statusStats": {
-      "full": 45,
+      "full": 77,
       "packaged": 52,
-      "needs": 59
+      "needs": 28
     },
-    "menusWithStepPhotos": 9,
-    "guidelines": 8,
+    "menusWithStepPhotos": 40,
+    "guidelines": 9,
     "archive": {
       "total": 17,
       "hiddenFromDb": 13,
@@ -138,19 +138,60 @@
       "archiveReason": null,
       "thumb": "/images/menus/24134.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영",
+        "실물 사진 연결"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "밥",
+        "계란",
+        "스팸 (바로 넣기)",
+        "볶음김치 2T(나무숟가락) — 주방 냉장고 4층",
+        "송송 썬 대파(파기름) — 주방 냉장고 4층",
+        "간장 반T · 굴소스 반T · 김치볶음밥 소스 — 주방 냉장고 2층",
+        "설탕 1T(베라 숟가락)",
+        "참기름",
+        "후추"
+      ],
+      "steps": [
+        {
+          "text": "계란후라이 굽기 — 반숙(노른자 터지지 않게), 여성 손님이면 완숙",
+          "id": "24134-s1"
+        },
+        {
+          "text": "주방 냉장고 4층에서 송송 썬 대파 꺼내 후라이팬에 파기름 내기",
+          "id": "24134-s2"
+        },
+        {
+          "text": "주방 냉장고 4층 볶음김치 2T(나무숟가락) + 스팸 + 주방 냉장고 2층 간장 반T·굴소스 반T·김치볶음밥 소스 + 설탕 1T(베라 숟가락) 넣기",
+          "id": "24134-s3"
+        },
+        {
+          "text": "밥 넣고 볶기",
+          "id": "24134-s4"
+        },
+        {
+          "text": "불 끄고 참기름 두르고 후추 톡톡 뿌려 섞기",
+          "id": "24134-s5"
+        },
+        {
+          "text": "은색그릇(튤립그릇)에 볶음밥 담고 계란후라이 올리기 — 단무지 X (단무지·김치는 손님 요청 시에만 제공)",
+          "photo": "/images/guide/bowl-tulip.jpg",
+          "id": "24134-s6"
+        }
+      ],
       "tips": [
-        "볶음밥류 조리법이 노션·vFlat에 없습니다. 스팸 김치볶음밥 조리 순서를 위키에 작성해 주세요."
+        "재료 위치: 볶음김치·송송 썬 대파는 주방 냉장고 4층, 간장·굴소스·김치볶음밥 소스는 주방 냉장고 2층",
+        "볶음김치 2T는 나무숟가락, 설탕 1T는 베라 숟가락 기준",
+        "단무지 X — 단무지·김치는 손님 요청 시에만 제공"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "계란후라이 → 파기름에 볶음김치 2T + 스팸 + 간장 반T + 굴소스 반T + 설탕 1T + 밥 볶기 → 참기름·후추 → 은색그릇 + 후라이 (단무지 X)"
     },
     {
       "id": "24380",
@@ -170,18 +211,19 @@
       ],
       "steps": [
         {
-          "text": "튀김기에 치킨까스 넣고 4~5분 튀기기",
-          "timer_sec": 270,
-          "photo": null
+          "text": "튀김기에 치킨까스(오른쪽 작은 원형) 넣고 4~5분 튀기기",
+          "photo": "/images/guide/compare-katsu.jpg",
+          "timerSec": 270,
+          "id": "24380-s1"
         },
         {
           "text": "꺼내서 잘라 보고 속까지 익었는지 확인 후 메인 메뉴에 올리기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24380-s2"
         }
       ],
       "tips": [
-        "토핑 주문 시 메인 음식과 함께 제공합니다."
+        "토핑 주문 시 메인 음식과 함께 제공합니다.",
+        "사진: 왼쪽 큰 타원형이 돈까스, 오른쪽 작은 원형이 치킨까스 — 헷갈리지 않게 주의!"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
@@ -573,15 +615,16 @@
         },
         {
           "text": "우유를 기준선 2까지 붓기",
-          "id": "24146-s2",
-          "photo": "/images/notion/cup-guide.jpg"
+          "photo": "/images/notion/cup-guide.jpg",
+          "id": "24146-s2"
         },
         {
           "text": "미숫가루 3번 추가",
           "id": "24146-s3"
         },
         {
-          "text": "시럽 3번",
+          "text": "시럽(슈가 시럽 — 미숫가루라떼용) 3번",
+          "photo": "/images/guide/syrup-juice.jpg",
           "id": "24146-s4"
         },
         {
@@ -629,15 +672,16 @@
       "steps": [
         {
           "text": "1리터 컵에 우유를 기준선 2까지 붓기 (기본 2배 비율)",
-          "id": "24427-s1",
-          "photo": "/images/notion/cup-guide.jpg"
+          "photo": "/images/notion/cup-guide.jpg",
+          "id": "24427-s1"
         },
         {
           "text": "미숫가루 6번 (기본 3번 × 2)",
           "id": "24427-s2"
         },
         {
-          "text": "시럽 6번 (기본 3번 × 2)",
+          "text": "시럽(슈가 시럽 — 미숫가루라떼용) 6번 (기본 3번 × 2)",
+          "photo": "/images/guide/syrup-juice.jpg",
           "id": "24427-s3"
         },
         {
@@ -679,18 +723,17 @@
       "steps": [
         {
           "text": "컵에 얼음 넣기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24320-s1"
         },
         {
           "text": "아이스티를 기준선 1.5까지 붓기",
-          "timer_sec": null,
-          "photo": "/images/notion/cup-guide.jpg"
+          "photo": "/images/notion/cup-guide.jpg",
+          "id": "24320-s2"
         },
         {
           "text": "콜드브루를 기준선 1까지 부어 마무리",
-          "timer_sec": null,
-          "photo": "/images/notion/cup-guide.jpg"
+          "photo": "/images/notion/cup-guide.jpg",
+          "id": "24320-s3"
         }
       ],
       "tips": [
@@ -728,18 +771,17 @@
       "steps": [
         {
           "text": "1리터 컵에 얼음 넣기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24428-s1"
         },
         {
           "text": "아이스티를 기준선 1.5까지 붓기",
-          "timer_sec": null,
-          "photo": "/images/notion/cup-guide.jpg"
+          "photo": "/images/notion/cup-guide.jpg",
+          "id": "24428-s2"
         },
         {
           "text": "콜드브루를 기준선 1까지 부어 마무리",
-          "timer_sec": null,
-          "photo": "/images/notion/cup-guide.jpg"
+          "photo": "/images/notion/cup-guide.jpg",
+          "id": "24428-s3"
         }
       ],
       "tips": [
@@ -1059,7 +1101,8 @@
           "id": "24278-s1"
         },
         {
-          "text": "블루큐라소 시럽 3.5펌프 넣기 (첫 펌프에 안 나온 양만큼 3펌프에서 추가)",
+          "text": "블루큐라소 시럽 3.5펌프 넣기 (첫 펌프에 안 나온 양만큼 3펌프에서 추가) — 포모나 병 라벨 이름 확인 후 펌핑!",
+          "photo": "/images/guide/syrup-pomona.jpg",
           "id": "24278-s2"
         },
         {
@@ -1105,7 +1148,8 @@
           "id": "24436-s1"
         },
         {
-          "text": "블루큐라소 시럽 3.5펌프 넣기 (첫 펌프에 안 나온 양만큼 3펌프에서 추가)",
+          "text": "블루큐라소 시럽 3.5펌프 넣기 (첫 펌프에 안 나온 양만큼 3펌프에서 추가) — 포모나 병 라벨 이름 확인 후 펌핑!",
+          "photo": "/images/guide/syrup-pomona.jpg",
           "id": "24436-s2"
         },
         {
@@ -1150,7 +1194,8 @@
           "id": "24355-s1"
         },
         {
-          "text": "블루큐라소 시럽 3.5펌프 넣기 (첫 펌프에 안 나온 양만큼 3펌프에서 추가)",
+          "text": "블루큐라소 시럽 3.5펌프 넣기 (첫 펌프에 안 나온 양만큼 3펌프에서 추가) — 포모나 병 라벨 이름 확인 후 펌핑!",
+          "photo": "/images/guide/syrup-pomona.jpg",
           "id": "24355-s2"
         },
         {
@@ -1196,7 +1241,8 @@
           "id": "24435-s1"
         },
         {
-          "text": "블루큐라소 시럽 3.5펌프 넣기 (첫 펌프에 안 나온 양만큼 3펌프에서 추가)",
+          "text": "블루큐라소 시럽 3.5펌프 넣기 (첫 펌프에 안 나온 양만큼 3펌프에서 추가) — 포모나 병 라벨 이름 확인 후 펌핑!",
+          "photo": "/images/guide/syrup-pomona.jpg",
           "id": "24435-s2"
         },
         {
@@ -1452,7 +1498,8 @@
       "thumb": "/images/menus/24316.jpg",
       "thumbSource": "default",
       "badges": [
-        "노션 사진 포함"
+        "노션 사진 포함",
+        "조리시간 확인 요망"
       ],
       "cupGuide": false,
       "ingredients": [
@@ -1463,34 +1510,41 @@
       ],
       "steps": [
         {
+          "text": "한끼의품격 간장닭갈비 200g 포장 확인 — 뒷면 라벨의 제품명 확인",
+          "photo": "/images/guide/pack-soy-dakgalbi.jpg",
+          "id": "24316-s1"
+        },
+        {
           "text": "고기 꺼내오기 (창고 냉장고)",
           "photo": "/images/notion/1000022040.jpg",
-          "id": "24316-s1"
+          "id": "24316-s2"
         },
         {
           "text": "볼 꺼내기",
           "photo": "/images/notion/1000022042.jpg",
-          "id": "24316-s2"
+          "id": "24316-s3"
         },
         {
           "text": "전자레인지 3분 30초",
           "timerSec": 210,
-          "id": "24316-s3"
-        },
-        {
-          "text": "계란후라이 굽기",
           "id": "24316-s4"
         },
         {
-          "text": "밥 한쪽에 퍼기 (밥 한 공기 정도)",
+          "text": "계란후라이 굽기",
           "id": "24316-s5"
         },
         {
-          "text": "고기 담기 + 계란후라이 + 마블데리야끼 소스 예쁘게 + 깨",
+          "text": "밥 한쪽에 퍼기 (밥 한 공기 정도)",
           "id": "24316-s6"
+        },
+        {
+          "text": "고기 담기 + 계란후라이 + 마블데리야끼 소스 예쁘게 + 깨",
+          "id": "24316-s7"
         }
       ],
-      "tips": [],
+      "tips": [
+        "포장지 표기: 700W 기준 5분 — 사장님(또는 사수)에게 실제 조리시간 확인 후 수정 요망"
+      ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
@@ -1509,19 +1563,45 @@
       "archiveReason": null,
       "thumb": "/images/menus/23821.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "핫도그 빵",
+        "소세지",
+        "갈릭소스",
+        "갈릭파우더"
+      ],
+      "steps": [
+        {
+          "text": "핫도그 빵 전자레인지 1분",
+          "timerSec": 60,
+          "id": "23821-s1"
+        },
+        {
+          "text": "소세지 전자레인지 1분",
+          "timerSec": 60,
+          "id": "23821-s2"
+        },
+        {
+          "text": "빵에 소세지 끼워 종이그릇에 담기",
+          "id": "23821-s3"
+        },
+        {
+          "text": "갈릭: 갈릭소스 + 갈릭파우더 뿌려 나가기",
+          "id": "23821-s4"
+        }
+      ],
       "tips": [
-        "갈릭 핫도그 조리법이 확인되지 않았습니다. 기본 핫도그와 같은 튀김기 3분인지 확인해 위키에 작성해 주세요."
+        "빵과 소세지를 각각 전자레인지에 1분씩 돌린 뒤 소스를 뿌려 나갑니다."
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "빵·소세지 각 전자레인지 1분 → 종이그릇에 담고 갈릭소스 + 갈릭파우더 뿌려 나가기"
     },
     {
       "id": "24227",
@@ -1842,19 +1922,48 @@
       "archiveReason": null,
       "thumb": "/images/menus/24119.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "식빵 2쪽",
+        "계란",
+        "양상추",
+        "치즈 1장",
+        "빅벅소스"
+      ],
+      "steps": [
+        {
+          "text": "계란후라이 굽기 — 노른자 터트려서 굽기",
+          "id": "24119-s1"
+        },
+        {
+          "text": "식빵 2쪽 토스트기에 돌리기",
+          "id": "24119-s2"
+        },
+        {
+          "text": "빵 한쪽에 빅벅소스 바르기",
+          "id": "24119-s3"
+        },
+        {
+          "text": "양상추 → 계란후라이 → 치즈 1장 → 빵 순서로 올려 겹치기",
+          "id": "24119-s4"
+        },
+        {
+          "text": "종이봉투에 담아 나가기",
+          "id": "24119-s5"
+        }
+      ],
       "tips": [
-        "토스트 조리법이 노션에 없습니다. 사용하는 토스트기·재료를 확인해 위키에 작성해 주세요."
+        "노른자를 터뜨려서 구워요."
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "노른자 터트린 계란후라이 → 식빵 2쪽 토스트기 → 빅벅소스 + 양상추 + 후라이 + 치즈 1장 → 종이봉투"
     },
     {
       "id": "23512",
@@ -1907,8 +2016,8 @@
       "cupGuide": false,
       "ingredients": [
         "냉동 고기만두",
-        "단무지",
-        "맛간장"
+        "맛간장",
+        "단무지(손님 요청 시에만)"
       ],
       "steps": [
         {
@@ -1929,19 +2038,20 @@
           "id": "24232-s4"
         },
         {
-          "text": "단무지 담기 + 옆 칸에 맛간장",
+          "text": "단무지·김치는 손님 요청 시에만 제공 — 요청 시 단무지 담고 옆 칸에 맛간장",
           "id": "24232-s5"
         }
       ],
       "tips": [
-        "봉투에 물을 넣어 흔든 뒤 물을 버리고 돌리는 게 포인트"
+        "봉투에 물을 넣어 흔든 뒤 물을 버리고 돌리는 게 포인트",
+        "단무지·김치는 손님 요청 시에만 제공"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
       "status": "full",
       "statusLabel": "정식 레시피",
-      "summary": "봉투 뜯고 물 채워 흔든 뒤 버리기 → 전자레인지 3분 → 단무지+맛간장"
+      "summary": "봉투 뜯고 물 채워 흔든 뒤 버리기 → 전자레인지 3분 → 맛간장 (단무지·김치는 손님 요청 시에만 제공)"
     },
     {
       "id": "23513",
@@ -2027,25 +2137,26 @@
       "thumb": "/images/menus/24382.jpg",
       "thumbSource": "default",
       "badges": [
-        "완제품 / 기본조리"
+        "완제품 / 기본조리",
+        "요청 시 제공"
       ],
       "cupGuide": false,
       "ingredients": [],
       "steps": [
         {
-          "text": "반찬통에서 김치 담기",
+          "text": "손님 요청 시 반찬통에서 김치 담기",
           "id": "24382-s1"
         }
       ],
       "tips": [
-        "반찬 기본 제공"
+        "단무지·김치는 손님 요청 시에만 제공"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
       "status": "packaged",
       "statusLabel": "완제품 / 기본조리",
-      "summary": "김치 — 반찬통에서 담아 제공"
+      "summary": "김치 — 손님 요청 시에만 반찬통에서 담아 제공"
     },
     {
       "id": "23507",
@@ -2058,19 +2169,56 @@
       "archiveReason": null,
       "thumb": "/images/menus/23507.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영",
+        "실물 사진 연결"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "한끼의품격 김치짜글이 덮밥소스 230g",
+        "밥",
+        "깨(또는 후리가케)",
+        "단무지(손님 요청 시에만)"
+      ],
+      "steps": [
+        {
+          "text": "한끼의품격 김치짜글이 덮밥소스 꺼내기 (230g · 김치 52.68%)",
+          "photo": "/images/guide/pack-kimchi-jjageuli.jpg",
+          "id": "23507-s1"
+        },
+        {
+          "text": "전자레인지에 4~5분 돌리기",
+          "timerSec": 270,
+          "id": "23507-s2"
+        },
+        {
+          "text": "튤립그릇에 밥 담기",
+          "photo": "/images/guide/bowl-tulip.jpg",
+          "id": "23507-s3"
+        },
+        {
+          "text": "데운 김치짜글이 소스를 밥 위에 담기",
+          "id": "23507-s4"
+        },
+        {
+          "text": "깨(또는 후리가케) 뿌리기",
+          "id": "23507-s5"
+        },
+        {
+          "text": "단무지·김치는 손님 요청 시에만 제공 — 요청 시 단무지 함께 담기",
+          "id": "23507-s6"
+        }
+      ],
       "tips": [
-        "김치짜글이덮밥 조리법이 노션·vFlat에 없습니다. 위키에 작성해 주세요."
+        "포장지 표기: 냉동상태의 제품 비닐을 살짝 뜯어서 전자레인지에 4~5분 조리 (700W 기준)",
+        "단무지·김치는 손님 요청 시에만 제공"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "전자레인지 4~5분 → 튤립그릇에 밥 + 데운 소스 + 깨(또는 후리가케) (단무지는 요청 시에만)"
     },
     {
       "id": "24415",
@@ -2108,19 +2256,50 @@
       "archiveReason": null,
       "thumb": "/images/menus/23976.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영",
+        "실물 사진 연결"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "냉동 낙지볶음밥",
+        "단무지(손님 요청 시에만)"
+      ],
+      "steps": [
+        {
+          "text": "냉동 낙지볶음밥 봉투의 상단 좌우 모서리를 삼각형으로 잘라 입구 열기",
+          "id": "23976-s1"
+        },
+        {
+          "text": "전자레인지에 앞면 3분",
+          "timerSec": 180,
+          "id": "23976-s2"
+        },
+        {
+          "text": "뒤집어서 뒷면 3분 더",
+          "timerSec": 180,
+          "id": "23976-s3"
+        },
+        {
+          "text": "튤립그릇(은색그릇)에 담기",
+          "photo": "/images/guide/bowl-tulip.jpg",
+          "id": "23976-s4"
+        },
+        {
+          "text": "단무지·김치는 손님 요청 시에만 제공 — 요청 시 단무지 함께 담기",
+          "id": "23976-s5"
+        }
+      ],
       "tips": [
-        "낙지볶음밥 조리법이 노션·vFlat에 없습니다. 위키에 작성해 주세요."
+        "봉투 입구는 상단 좌우를 삼각형으로 잘라요. 전자레인지 앞뒤 3분씩 돌립니다.",
+        "단무지·김치는 손님 요청 시에만 제공"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "봉투 상단 좌우를 삼각형으로 자른 뒤 전자레인지 앞뒤 3분씩 → 튤립그릇에 담기 (단무지는 요청 시에만)"
     },
     {
       "id": "24394",
@@ -2134,43 +2313,58 @@
       "thumb": "/images/menus/24394.jpg",
       "thumbSource": "custom",
       "badges": [
-        "노션 기록 기반 — 세부 순서 확인 권장"
+        "선반 손글씨 메모 반영",
+        "실물 사진 연결"
       ],
       "cupGuide": false,
       "ingredients": [
-        "냉라면 면",
-        "간장 4",
-        "설탕 2",
-        "식초 2",
-        "얼음"
+        "열라면",
+        "콩나물",
+        "라면스프",
+        "건더기 스프",
+        "간장 4(밥숟가락)",
+        "설탕 2(밥숟가락)",
+        "식초 2(밥숟가락)",
+        "종이컵 물 1개반",
+        "얼음",
+        "파",
+        "깨",
+        "단무지(손님 요청 시에만)"
       ],
       "steps": [
         {
-          "text": "양념장 준비: 간장 4 : 설탕 2 : 식초 2 비율로 그릇에 담기",
+          "text": "냄비에 열라면 면 + 콩나물 + 건더기 스프 넣고 라면 조리기 '조리 시작'",
+          "photo": "/images/guide/shelf-naeng-ramen.jpg",
           "id": "24394-s1"
         },
         {
-          "text": "면을 라면 조리기로 라면 조리와 동일하게 삶기",
+          "text": "라면 조리기 '물 추가 + 시간 추가' 1번 누르기",
           "id": "24394-s2"
         },
         {
-          "text": "면을 찬물에 헹구기",
+          "text": "라면그릇에 라면스프 + 간장 4 + 설탕 2 + 식초 2 (밥숟가락 기준) + 종이컵 물 1개반 + 얼음 6개 담기",
           "id": "24394-s3"
         },
         {
-          "text": "그릇에 면 담고 양념장과 비비기 (+ 얼음)",
+          "text": "삶아진 면·콩나물을 찬물에 헹궈 라면그릇에 담기",
           "id": "24394-s4"
+        },
+        {
+          "text": "파 올리고 깨 뿌려 마무리 (단무지·김치는 손님 요청 시에만 제공)",
+          "id": "24394-s5"
         }
       ],
       "tips": [
-        "노션 원문: 냉라면 — 간장 4 설탕 2 식초 2"
+        "선반 손글씨 메모: 열라면 + 콩나물 + 건더기 스프 / 라면스프 + 간장 4 + 설탕 2 + 식초 2 (밥숟가락 기준) / 물 종이컵 1개반 + 얼음 / 파",
+        "옛날 표: 면(스프 X) + 콩나물 조리 시작 → 물 추가·시간 추가 1번 → 라면그릇 양념(간장 4T·식초 2T·설탕 2T(베라)·종이컵 물 1개반·얼음 6개) → 면 찬물에 헹궈 담고 깨 + 단무지",
+        "단무지·김치는 손님 요청 시에만 제공"
       ],
-      "note": "노션에는 양념 비율만 적혀 있습니다. 면 양·물 조절은 위키에서 보완해 주세요.",
+      "note": "선반 손글씨 최신 메모(건더기 스프·파·밥숟가락 기준)를 기준으로 정리했습니다.",
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
       "status": "full",
       "statusLabel": "정식 레시피",
-      "summary": "냉라면 양념 비율: 간장 4 · 설탕 2 · 식초 2"
+      "summary": "열라면 면+콩나물+건더기 스프 조리 → 라면그릇 양념(스프+간장 4+설탕 2+식초 2+물 1개반+얼음) → 찬물 헹군 면 + 파"
     },
     {
       "id": "23396",
@@ -2224,25 +2418,26 @@
       "thumb": "/images/menus/24383.jpg",
       "thumbSource": "default",
       "badges": [
-        "완제품 / 기본조리"
+        "완제품 / 기본조리",
+        "요청 시 제공"
       ],
       "cupGuide": false,
       "ingredients": [],
       "steps": [
         {
-          "text": "반찬통에서 단무지 담기",
+          "text": "손님 요청 시 반찬통에서 단무지 담기",
           "id": "24383-s1"
         }
       ],
       "tips": [
-        "반찬 기본 제공"
+        "단무지·김치는 손님 요청 시에만 제공"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
       "status": "packaged",
       "statusLabel": "완제품 / 기본조리",
-      "summary": "단무지 — 반찬통에서 담아 제공"
+      "summary": "단무지 — 손님 요청 시에만 반찬통에서 담아 제공"
     },
     {
       "id": "24121",
@@ -2255,19 +2450,62 @@
       "archiveReason": null,
       "thumb": "/images/menus/24121.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영",
+        "실물 사진 연결"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "밥",
+        "계란",
+        "대패삼겹살 — 정수기 옆 냉장고 2단 왼쪽",
+        "볶음김치 2T(나무숟가락) — 주방 냉장고 4층",
+        "송송 썬 대파(파기름) — 주방 냉장고 4층",
+        "간장 반T · 굴소스 반T · 김치볶음밥 소스 — 주방 냉장고 2층",
+        "설탕 1T(베라 숟가락)",
+        "참기름",
+        "후추"
+      ],
+      "steps": [
+        {
+          "text": "계란후라이 굽기 — 반숙(노른자 터지지 않게), 여성 손님이면 완숙",
+          "id": "24121-s1"
+        },
+        {
+          "text": "정수기 옆 냉장고 2단 왼쪽에서 대패삼겹살 꺼내 전자레인지 30초 → 후라이팬에 구운 뒤 잘라두기",
+          "timerSec": 30,
+          "id": "24121-s2"
+        },
+        {
+          "text": "주방 냉장고 4층에서 송송 썬 대파 꺼내 후라이팬에 파기름 내기 → 볶음김치 2T(나무숟가락) + 대패 + 주방 냉장고 2층 간장 반T·굴소스 반T·김치볶음밥 소스 + 설탕 1T(베라 숟가락)",
+          "id": "24121-s3"
+        },
+        {
+          "text": "밥 넣고 볶기",
+          "id": "24121-s4"
+        },
+        {
+          "text": "불 끄고 참기름 두르고 후추 톡톡 뿌려 섞기",
+          "id": "24121-s5"
+        },
+        {
+          "text": "은색그릇(튤립그릇)에 볶음밥 담고 계란후라이 올리기 — 단무지 X (단무지·김치는 손님 요청 시에만 제공)",
+          "photo": "/images/guide/bowl-tulip.jpg",
+          "id": "24121-s6"
+        }
+      ],
       "tips": [
-        "대패삼겹 김치볶음밥 조리법이 노션·vFlat에 없습니다. 위키에 작성해 주세요."
+        "재료 위치: 대패삼겹살은 정수기 옆 냉장고 2단 왼쪽, 볶음김치·송송 썬 대파는 주방 냉장고 4층, 간장·굴소스·김치볶음밥 소스는 주방 냉장고 2층",
+        "대패는 전자레인지 30초 후 구워서 잘라 넣어요",
+        "볶음김치 2T는 나무숟가락, 설탕 1T는 베라 숟가락 기준",
+        "단무지 X — 단무지·김치는 손님 요청 시에만 제공"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "계란후라이 → 대패 전자레인지 30초 후 굽고 자르기 → 파기름에 볶음김치 2T + 대패 + 간장 반T + 굴소스 반T + 설탕 1T + 밥 볶기 → 참기름·후추 → 은색그릇 + 후라이 (단무지 X)"
     },
     {
       "id": "24123",
@@ -2289,18 +2527,16 @@
       "steps": [
         {
           "text": "대패삼겹살 전자레인지 1분 돌리기",
-          "timer_sec": 60,
-          "photo": null
+          "timerSec": 60,
+          "id": "24123-s1"
         },
         {
           "text": "비빔면 끓이고 찬물에 헹궈 양념장에 비비기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24123-s2"
         },
         {
           "text": "대패삼겹살 후라이팬에 구워서 비빔면과 함께 세팅",
-          "timer_sec": null,
-          "photo": null
+          "id": "24123-s3"
         }
       ],
       "tips": [
@@ -2340,38 +2576,32 @@
       "steps": [
         {
           "text": "계란후라이 하기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24122-s1"
         },
         {
           "text": "대패삼겹살 굽기 (전자레인지 1분 해동 후 후라이팬)",
-          "timer_sec": 60,
-          "photo": null
+          "timerSec": 60,
+          "id": "24122-s2"
         },
         {
           "text": "냉면 그릇에 밥 1인분 담기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24122-s3"
         },
         {
           "text": "야채(상추+깻잎) 2움큼 만큼 올리기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24122-s4"
         },
         {
           "text": "볶음김치 2T 올리기 (쇠숟가락 기준)",
-          "timer_sec": null,
-          "photo": null
+          "id": "24122-s5"
         },
         {
           "text": "쌈장 1T 올리기 (젤 위에 볶음김치 근처, 없으면 선반 위에서 찾기)",
-          "timer_sec": null,
-          "photo": null
+          "id": "24122-s6"
         },
         {
           "text": "구운 고기·계란후라이 올리고 참기름 2~3바퀴 + 깨 뿌려 마무리",
-          "timer_sec": null,
-          "photo": null
+          "id": "24122-s7"
         }
       ],
       "tips": [
@@ -2438,18 +2668,19 @@
       ],
       "steps": [
         {
-          "text": "5분 타이머 맞추고 튀김기에 등심 돈까스 튀기기",
-          "timer_sec": 300,
-          "photo": null
+          "text": "5분 타이머 맞추고 튀김기에 돈까스(왼쪽 큰 타원형) 튀기기",
+          "photo": "/images/guide/compare-katsu.jpg",
+          "timerSec": 300,
+          "id": "24347-s1"
         },
         {
           "text": "꺼내서 잘라 보고 속까지 익었는지 확인 후 메인 메뉴에 올리기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24347-s2"
         }
       ],
       "tips": [
-        "쫄돈까스 기준 등심 5분 타이머와 동일합니다."
+        "쫄돈까스 기준 등심 5분 타이머와 동일합니다.",
+        "사진: 왼쪽 큰 타원형이 돈까스, 오른쪽 작은 원형이 치킨까스 — 헷갈리지 않게 주의!"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
@@ -2493,7 +2724,8 @@
           "id": "23991-s3"
         },
         {
-          "text": "등심돈까스는 튀김기 5분 튀겨 올리기",
+          "text": "등심돈까스(왼쪽 큰 타원형)는 튀김기 5분 튀겨 올리기",
+          "photo": "/images/guide/compare-katsu.jpg",
           "id": "23991-s4"
         },
         {
@@ -2502,7 +2734,8 @@
         }
       ],
       "tips": [
-        "vFlat 마요덮밥 기본 흐름: 밥 → 양파 → 계란스크램블 → 재료 (튀김류 5분 튀김 / 스팸 구움)"
+        "vFlat 마요덮밥 기본 흐름: 밥 → 양파 → 계란스크램블 → 재료 (튀김류 5분 튀김 / 스팸 구움)",
+        "사진: 왼쪽 큰 타원형이 돈까스, 오른쪽 작은 원형이 치킨까스 — 헷갈리지 않게 주의!"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
@@ -2531,13 +2764,11 @@
       "steps": [
         {
           "text": "라면기계로 주문된 라면 조리하기",
-          "timer_sec": null,
-          "photo": null
+          "id": "16550-s1"
         },
         {
           "text": "공기밥 1공기 퍼서 라면과 함께 제공",
-          "timer_sec": null,
-          "photo": null
+          "id": "16550-s2"
         }
       ],
       "tips": [],
@@ -2568,18 +2799,15 @@
       "steps": [
         {
           "text": "덮밥 먼저 조리 시작 (말 없으면 보통 제육덮밥)",
-          "timer_sec": null,
-          "photo": null
+          "id": "23497-s1"
         },
         {
           "text": "라면기계로 주문된 라면 조리하기",
-          "timer_sec": null,
-          "photo": null
+          "id": "23497-s2"
         },
         {
           "text": "두 메뉴 완성 타이밍 맞춰 함께 제공",
-          "timer_sec": null,
-          "photo": null
+          "id": "23497-s3"
         }
       ],
       "tips": [
@@ -2612,18 +2840,15 @@
       "steps": [
         {
           "text": "볶음밥 조리 시작 (말 없으면 보통 새우볶음밥)",
-          "timer_sec": null,
-          "photo": null
+          "id": "23037-s1"
         },
         {
           "text": "라면기계로 주문된 라면 조리하기",
-          "timer_sec": null,
-          "photo": null
+          "id": "23037-s2"
         },
         {
           "text": "두 메뉴 완성 타이밍 맞춰 함께 제공",
-          "timer_sec": null,
-          "photo": null
+          "id": "23037-s3"
         }
       ],
       "tips": [
@@ -2647,19 +2872,44 @@
       "archiveReason": null,
       "thumb": "/images/menus/23635.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "마약 핫도그",
+        "케찹",
+        "머스타드"
+      ],
+      "steps": [
+        {
+          "text": "전자레인지 1분",
+          "timerSec": 60,
+          "id": "23635-s1"
+        },
+        {
+          "text": "튀김기 3분",
+          "timerSec": 180,
+          "id": "23635-s2"
+        },
+        {
+          "text": "종이그릇에 담기",
+          "id": "23635-s3"
+        },
+        {
+          "text": "케찹 + 머스타드 뿌리기",
+          "id": "23635-s4"
+        }
+      ],
       "tips": [
-        "마약 핫도그 조리법이 확인되지 않았습니다. 위키에 작성해 주세요."
+        "전자레인지 1분 → 튀김기 3분 순서로 조리합니다."
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "전자레인지 1분 → 튀김기 3분 → 종이그릇 → 케찹 + 머스타드"
     },
     {
       "id": "23395",
@@ -2672,19 +2922,45 @@
       "archiveReason": null,
       "thumb": "/images/menus/23395.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "마약 핫도그",
+        "케찹",
+        "머스타드"
+      ],
+      "steps": [
+        {
+          "text": "전자레인지 1분",
+          "timerSec": 60,
+          "id": "23395-s1"
+        },
+        {
+          "text": "튀김기 3분",
+          "timerSec": 180,
+          "id": "23395-s2"
+        },
+        {
+          "text": "종이그릇에 담기",
+          "id": "23395-s3"
+        },
+        {
+          "text": "케찹 + 머스타드 뿌리기",
+          "id": "23395-s4"
+        }
+      ],
       "tips": [
-        "마약핫도그 조리법이 확인되지 않았습니다. '마약 핫도그'와 같은 상품이 중복 등록되어 있습니다."
+        "전자레인지 1분 → 튀김기 3분 순서로 조리합니다.",
+        "23635 '마약 핫도그'와 같은 상품이 중복 등록되어 있습니다."
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "전자레인지 1분 → 튀김기 3분 → 종이그릇 → 케찹 + 머스타드"
     },
     {
       "id": "24084",
@@ -2708,23 +2984,20 @@
       "steps": [
         {
           "text": "감자튀김 튀김기 3분 튀기기",
-          "timer_sec": 180,
-          "photo": null
+          "timerSec": 180,
+          "id": "24084-s1"
         },
         {
           "text": "마약핫도그 조리해서 담기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24084-s2"
         },
         {
           "text": "은색 손잡이 그릇에 감자튀김 담고 케찹 뿌리기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24084-s3"
         },
         {
           "text": "콜라와 함께 제공",
-          "timer_sec": null,
-          "photo": null
+          "id": "24084-s4"
         }
       ],
       "tips": [],
@@ -2783,7 +3056,8 @@
       "thumb": "/images/menus/24313.jpg",
       "thumbSource": "default",
       "badges": [
-        "노션 사진 포함"
+        "노션 사진 포함",
+        "조리시간 확인 요망"
       ],
       "cupGuide": false,
       "ingredients": [
@@ -2794,34 +3068,41 @@
       ],
       "steps": [
         {
+          "text": "한끼의품격 매콤닭갈비 200g 포장 확인 — 뒷면 라벨의 제품명 확인",
+          "photo": "/images/guide/pack-spicy-dakgalbi.jpg",
+          "id": "24313-s1"
+        },
+        {
           "text": "고기 꺼내오기 (창고 냉장고)",
           "photo": "/images/notion/1000022038.jpg",
-          "id": "24313-s1"
+          "id": "24313-s2"
         },
         {
           "text": "볼 꺼내기",
           "photo": "/images/notion/1000022042.jpg",
-          "id": "24313-s2"
+          "id": "24313-s3"
         },
         {
           "text": "전자레인지 3분 30초",
           "timerSec": 210,
-          "id": "24313-s3"
-        },
-        {
-          "text": "계란후라이 굽기",
           "id": "24313-s4"
         },
         {
-          "text": "밥 한쪽에 퍼기 (밥 한 공기 정도)",
+          "text": "계란후라이 굽기",
           "id": "24313-s5"
         },
         {
-          "text": "고기 담기 + 계란후라이 + 깨",
+          "text": "밥 한쪽에 퍼기 (밥 한 공기 정도)",
           "id": "24313-s6"
+        },
+        {
+          "text": "고기 담기 + 계란후라이 + 깨",
+          "id": "24313-s7"
         }
       ],
-      "tips": [],
+      "tips": [
+        "포장지 표기: 700W 기준 5분 — 사장님(또는 사수)에게 실제 조리시간 확인 후 수정 요망"
+      ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
@@ -2852,28 +3133,24 @@
       "steps": [
         {
           "text": "치킨 튀김기 5분 튀기기",
-          "timer_sec": 300,
-          "photo": null
+          "timerSec": 300,
+          "id": "24321-s1"
         },
         {
           "text": "그릇에 밥 담기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24321-s2"
         },
         {
           "text": "밥 위에 양파 올리기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24321-s3"
         },
         {
           "text": "계란스크램블 만들어 올리기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24321-s4"
         },
         {
           "text": "튀긴 치킨 올리고 명란마요 소스 뿌려 마무리",
-          "timer_sec": null,
-          "photo": null
+          "id": "24321-s5"
         }
       ],
       "tips": [
@@ -2898,7 +3175,8 @@
       "thumb": "/images/menus/23108.jpg",
       "thumbSource": "default",
       "badges": [
-        "노션 사진 포함"
+        "노션 사진 포함",
+        "조리시간 확인 요망"
       ],
       "cupGuide": false,
       "ingredients": [
@@ -2927,7 +3205,9 @@
         }
       ],
       "tips": [
-        "노션의 '모짜 핫도그' 조리법을 모짜렐라찰도그에 적용"
+        "노션의 '모짜 핫도그' 조리법을 모짜렐라찰도그에 적용",
+        "옛날 표 손글씨 메모: 모짜 5분 / 감자 3분 참고",
+        "옛날 표 5분 메모 있음 — 사장님(또는 사수)에게 확인 요망"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
@@ -3131,19 +3411,44 @@
       "archiveReason": null,
       "thumb": "/images/menus/23683.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "핫도그 빵",
+        "소세지",
+        "빅벅소스"
+      ],
+      "steps": [
+        {
+          "text": "핫도그 빵 전자레인지 1분",
+          "timerSec": 60,
+          "id": "23683-s1"
+        },
+        {
+          "text": "소세지 전자레인지 1분",
+          "timerSec": 60,
+          "id": "23683-s2"
+        },
+        {
+          "text": "빵에 소세지 끼워 종이그릇에 담기",
+          "id": "23683-s3"
+        },
+        {
+          "text": "베이직: 빅벅소스 뿌려 나가기",
+          "id": "23683-s4"
+        }
+      ],
       "tips": [
-        "베이직 핫도그 조리법이 확인되지 않았습니다. 모짜/감자 핫도그의 전자레인지 1분 → 튀김기 3분 흐름을 참고해 작성해 주세요."
+        "빵과 소세지를 각각 전자레인지에 1분씩 돌린 뒤 소스를 뿌려 나갑니다."
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "빵·소세지 각 전자레인지 1분 → 종이그릇에 담고 빅벅소스 뿌려 나가기"
     },
     {
       "id": "24346",
@@ -3250,8 +3555,8 @@
       "steps": [
         {
           "text": "1리터 컵에 얼음을 기준선 2까지 담기",
-          "id": "24408-s1",
-          "photo": "/images/notion/cup-guide.jpg"
+          "photo": "/images/notion/cup-guide.jpg",
+          "id": "24408-s1"
         },
         {
           "text": "몬스터에너지 붓기",
@@ -3262,7 +3567,8 @@
           "id": "24408-s3"
         },
         {
-          "text": "블루큐라소 시럽 3.5펌프 넣기 (첫 펌프에 안 나온 양만큼 3펌프에서 추가)",
+          "text": "블루큐라소 시럽 3.5펌프 넣기 (첫 펌프에 안 나온 양만큼 3펌프에서 추가) — 포모나 병 라벨 이름 확인 후 펌핑!",
+          "photo": "/images/guide/syrup-pomona.jpg",
           "id": "24408-s4"
         }
       ],
@@ -3361,10 +3667,12 @@
         },
         {
           "text": "검은 볼그릇에 상추채·양배추채 한 줌씩 + 참기름 1숟갈 + 양념장 3숟갈 담아두기",
+          "photo": "/images/guide/bowl-tall.jpg",
           "id": "24360-s3"
         },
         {
           "text": "큰 냄비에 물을 받아 라면 조리기 '조리 시작' 누르기",
+          "photo": "/images/guide/pot-large.jpg",
           "id": "24360-s4"
         },
         {
@@ -3518,19 +3826,50 @@
       "archiveReason": null,
       "thumb": "/images/menus/24083.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영",
+        "실물 사진 연결"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "냉동 새우볶음밥",
+        "단무지(손님 요청 시에만)"
+      ],
+      "steps": [
+        {
+          "text": "냉동 새우볶음밥 봉투의 상단 좌우 모서리를 삼각형으로 잘라 입구 열기",
+          "id": "24083-s1"
+        },
+        {
+          "text": "전자레인지에 앞면 3분",
+          "timerSec": 180,
+          "id": "24083-s2"
+        },
+        {
+          "text": "뒤집어서 뒷면 3분 더",
+          "timerSec": 180,
+          "id": "24083-s3"
+        },
+        {
+          "text": "튤립그릇(은색그릇)에 담기",
+          "photo": "/images/guide/bowl-tulip.jpg",
+          "id": "24083-s4"
+        },
+        {
+          "text": "단무지·김치는 손님 요청 시에만 제공 — 요청 시 단무지 함께 담기",
+          "id": "24083-s5"
+        }
+      ],
       "tips": [
-        "새우볶음밥 조리법이 노션·vFlat에 없습니다('+볶음밥 = 새우볶음밥' 규칙만 있음). 위키에 작성해 주세요."
+        "봉투 입구는 상단 좌우를 삼각형으로 잘라요. 전자레인지 앞뒤 3분씩 돌립니다.",
+        "단무지·김치는 손님 요청 시에만 제공"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "봉투 상단 좌우를 삼각형으로 자른 뒤 전자레인지 앞뒤 3분씩 → 튤립그릇에 담기 (단무지는 요청 시에만)"
     },
     {
       "id": "24314",
@@ -3659,19 +3998,44 @@
       "archiveReason": null,
       "thumb": "/images/menus/23814.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "소떡소떡",
+        "소떡소스",
+        "머스타드"
+      ],
+      "steps": [
+        {
+          "text": "전자레인지 1분",
+          "timerSec": 60,
+          "id": "23814-s1"
+        },
+        {
+          "text": "튀김기 1분",
+          "timerSec": 60,
+          "id": "23814-s2"
+        },
+        {
+          "text": "종이그릇에 담기",
+          "id": "23814-s3"
+        },
+        {
+          "text": "소떡소스 + 머스타드 뿌리기",
+          "id": "23814-s4"
+        }
+      ],
       "tips": [
-        "소떡소떡 조리법이 노션·vFlat에 없습니다. 조리법을 위키에 작성해 주세요."
+        "전자레인지 1분 → 튀김기 1분이에요."
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "전자레인지 1분 → 튀김기 1분 → 종이그릇 → 소떡소스 + 머스타드"
     },
     {
       "id": "24060",
@@ -3758,28 +4122,24 @@
       "steps": [
         {
           "text": "치킨 튀김기 5분 튀기기",
-          "timer_sec": 300,
-          "photo": null
+          "timerSec": 300,
+          "id": "24322-s1"
         },
         {
           "text": "그릇에 밥 담기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24322-s2"
         },
         {
           "text": "밥 위에 양파 올리기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24322-s3"
         },
         {
           "text": "계란스크램블 만들어 올리기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24322-s4"
         },
         {
           "text": "튀긴 치킨 올리고 스리라차·마요 소스 뿌려 마무리",
-          "timer_sec": null,
-          "photo": null
+          "id": "24322-s5"
         }
       ],
       "tips": [
@@ -3903,33 +4263,30 @@
       "steps": [
         {
           "text": "전자레인지 1분 돌리기",
-          "timer_sec": 60,
-          "photo": null
+          "timerSec": 60,
+          "id": "24282-s1"
         },
         {
           "text": "튀김기 3분 튀기기",
-          "timer_sec": 180,
-          "photo": null
+          "timerSec": 180,
+          "id": "24282-s2"
         },
         {
           "text": "꺼내서 조금만 가위질한 뒤 튀김기 1분 더 튀기기 (속까지 익는 게 중요)",
-          "timer_sec": 60,
-          "photo": null
+          "timerSec": 60,
+          "id": "24282-s3"
         },
         {
           "text": "오른쪽 전자레인지 아래 선반 안쪽 종이에 뿌링클 가루 2스푼 넣기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24282-s4"
         },
         {
           "text": "닭강정을 종이에 옮기고 입구 막은 뒤 뒤집어서 흔들기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24282-s5"
         },
         {
           "text": "은색 손잡이 그릇에 옮겨 담아 제공",
-          "timer_sec": null,
-          "photo": null
+          "id": "24282-s6"
         }
       ],
       "tips": [
@@ -3964,23 +4321,20 @@
       "steps": [
         {
           "text": "튀김기 3분 튀기기",
-          "timer_sec": 180,
-          "photo": null
+          "timerSec": 180,
+          "id": "24285-s1"
         },
         {
           "text": "오른쪽 전자레인지 아래 선반 안쪽 종이에 뿌링클 가루 2스푼 넣기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24285-s2"
         },
         {
           "text": "팝콘치킨을 종이에 옮기고 입구 막은 뒤 흔들어서 시즈닝 입히기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24285-s3"
         },
         {
           "text": "은색 손잡이 그릇에 담아 제공",
-          "timer_sec": null,
-          "photo": null
+          "id": "24285-s4"
         }
       ],
       "tips": [
@@ -4015,23 +4369,20 @@
       "steps": [
         {
           "text": "튀김기 3분 튀기기",
-          "timer_sec": 180,
-          "photo": null
+          "timerSec": 180,
+          "id": "24014-s1"
         },
         {
           "text": "오른쪽 전자레인지 아래 선반 안쪽 종이에 뿌링클 가루 2스푼 넣기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24014-s2"
         },
         {
           "text": "감자튀김을 종이에 옮기고 입구 막은 뒤 흔들어서 시즈닝 입히기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24014-s3"
         },
         {
           "text": "은색 손잡이 그릇에 담아 제공",
-          "timer_sec": null,
-          "photo": null
+          "id": "24014-s4"
         }
       ],
       "tips": [
@@ -4180,19 +4531,45 @@
       "archiveReason": null,
       "thumb": "/images/menus/24085.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "핫도그 빵",
+        "소세지",
+        "어니언소스",
+        "어니언후레이크"
+      ],
+      "steps": [
+        {
+          "text": "핫도그 빵 전자레인지 1분",
+          "timerSec": 60,
+          "id": "24085-s1"
+        },
+        {
+          "text": "소세지 전자레인지 1분",
+          "timerSec": 60,
+          "id": "24085-s2"
+        },
+        {
+          "text": "빵에 소세지 끼워 종이그릇에 담기",
+          "id": "24085-s3"
+        },
+        {
+          "text": "어니언: 어니언소스 + 어니언후레이크 뿌려 나가기",
+          "id": "24085-s4"
+        }
+      ],
       "tips": [
-        "어니언핫도그 조리법이 확인되지 않았습니다. 기본 핫도그 조리 흐름을 참고해 위키에 작성해 주세요."
+        "빵과 소세지를 각각 전자레인지에 1분씩 돌린 뒤 소스를 뿌려 나갑니다."
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "빵·소세지 각 전자레인지 1분 → 종이그릇에 담고 어니언소스 + 어니언후레이크 뿌려 나가기"
     },
     {
       "id": "24420",
@@ -4205,19 +4582,46 @@
       "archiveReason": null,
       "thumb": "/images/menus/24420.jpg",
       "thumbSource": "custom",
-      "badges": [],
+      "badges": [
+        "선반 손글씨 메모 반영",
+        "실물 사진 연결"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "냉동 우동면",
+        "어묵",
+        "혼다시 반스푼",
+        "청수 우동다시 3",
+        "맛술 1",
+        "고춧가루",
+        "파",
+        "우동 건더기",
+        "김가루"
+      ],
+      "steps": [
+        {
+          "text": "냄비에 물 + 혼다시 반스푼 + 청수 우동다시 3 + 맛술 1 넣기",
+          "photo": "/images/guide/shelf-fishcake-udon.jpg",
+          "id": "24420-s1"
+        },
+        {
+          "text": "면 + 어묵 적당히 넣고 라면 조리기 '조리 시작'",
+          "id": "24420-s2"
+        },
+        {
+          "text": "토핑: 고춧가루 + 파 + 우동 건더기 + 김가루 올려 마무리",
+          "id": "24420-s3"
+        }
+      ],
       "tips": [
-        "어묵우동 조리법이 노션·vFlat에 없습니다. 위키에 작성해 주세요."
+        "선반 손글씨 메모 기준: 혼다시 반스푼 + 우동다시 3 + 맛술 1 / 라면기 조리 시작 (어묵 적당히) / 토핑: 고춧가루 + 파 + 우동 건더기 + 김가루"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "혼다시 반스푼 + 우동다시 3 + 맛술 1 → 라면기 조리시작(어묵 적당히) → 고춧가루·파·우동건더기·김가루"
     },
     {
       "id": "23600",
@@ -4414,19 +4818,55 @@
       "archiveReason": null,
       "thumb": "/images/menus/24097.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영",
+        "실물 사진 연결"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "치킨커리소스",
+        "밥",
+        "계란",
+        "단무지(손님 요청 시에만)"
+      ],
+      "steps": [
+        {
+          "text": "치킨커리소스를 라면 조리기에 넣고 3분 조리",
+          "timerSec": 180,
+          "id": "24097-s1"
+        },
+        {
+          "text": "계란후라이 굽기 — 반숙(노른자가 터지지 않게), 여성 손님이면 완숙",
+          "id": "24097-s2"
+        },
+        {
+          "text": "튤립그릇에 밥 담기",
+          "photo": "/images/guide/bowl-tulip.jpg",
+          "id": "24097-s3"
+        },
+        {
+          "text": "밥 위에 치킨커리 붓기",
+          "id": "24097-s4"
+        },
+        {
+          "text": "계란후라이 올리기",
+          "id": "24097-s5"
+        },
+        {
+          "text": "단무지·김치는 손님 요청 시에만 제공 — 요청 시 단무지 함께 담기",
+          "id": "24097-s6"
+        }
+      ],
       "tips": [
-        "인도치킨커리덮밥 조리법이 노션·vFlat에 없습니다. 위키에 작성해 주세요."
+        "치킨카레소스는 라면 조리기로 3분 조리합니다.",
+        "단무지·김치는 손님 요청 시에만 제공"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "치킨커리소스 라면기 3분 + 계란후라이 → 튤립그릇에 밥 + 커리 + 후라이 (단무지는 요청 시에만)"
     },
     {
       "id": "24246",
@@ -4439,19 +4879,50 @@
       "archiveReason": null,
       "thumb": "/images/menus/24246.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영",
+        "실물 사진 연결"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "냉동 잡채볶음밥",
+        "단무지(손님 요청 시에만)"
+      ],
+      "steps": [
+        {
+          "text": "냉동 잡채볶음밥 봉투의 상단 좌우 모서리를 삼각형으로 잘라 입구 열기",
+          "id": "24246-s1"
+        },
+        {
+          "text": "전자레인지에 앞면 3분",
+          "timerSec": 180,
+          "id": "24246-s2"
+        },
+        {
+          "text": "뒤집어서 뒷면 3분 더",
+          "timerSec": 180,
+          "id": "24246-s3"
+        },
+        {
+          "text": "튤립그릇(은색그릇)에 담기",
+          "photo": "/images/guide/bowl-tulip.jpg",
+          "id": "24246-s4"
+        },
+        {
+          "text": "단무지·김치는 손님 요청 시에만 제공 — 요청 시 단무지 함께 담기",
+          "id": "24246-s5"
+        }
+      ],
       "tips": [
-        "잡채볶음밥 조리법이 노션·vFlat에 없습니다. 위키에 작성해 주세요."
+        "봉투 입구는 상단 좌우를 삼각형으로 잘라요. 전자레인지 앞뒤 3분씩 돌립니다.",
+        "단무지·김치는 손님 요청 시에만 제공"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "봉투 상단 좌우를 삼각형으로 자른 뒤 전자레인지 앞뒤 3분씩 → 튤립그릇에 담기 (단무지는 요청 시에만)"
     },
     {
       "id": "24239",
@@ -4904,7 +5375,8 @@
       ],
       "steps": [
         {
-          "text": "정수기 옆 냉장고에서 냉동 쫄면 면 꺼내기 + 돈까스 통에서 등심 돈까스 꺼내기",
+          "text": "정수기 옆 냉장고에서 냉동 쫄면 면 꺼내기 + 돈까스 통에서 돈까스(왼쪽 큰 타원형) 꺼내기",
+          "photo": "/images/guide/compare-katsu.jpg",
           "id": "24338-s1"
         },
         {
@@ -4913,10 +5385,12 @@
         },
         {
           "text": "검은 볼그릇에 상추채·양배추채 한 줌씩 + 참기름 1숟갈 + 양념장 3숟갈 담아두기",
+          "photo": "/images/guide/bowl-tall.jpg",
           "id": "24338-s3"
         },
         {
           "text": "큰 냄비에 물을 받아 라면 조리기 '조리 시작' 누르기",
+          "photo": "/images/guide/pot-large.jpg",
           "id": "24338-s4"
         },
         {
@@ -4948,7 +5422,8 @@
       ],
       "tips": [
         "통일 기준: 양념장 3숟갈, 등심 5분 튀김",
-        "노션 구버전은 돈까스 4분 + 잘라서 확인이라고 적혀 있음"
+        "노션 구버전은 돈까스 4분 + 잘라서 확인이라고 적혀 있음",
+        "사진: 왼쪽 큰 타원형이 돈까스, 오른쪽 작은 원형이 치킨까스 — 헷갈리지 않게 주의!"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
@@ -4990,10 +5465,12 @@
         },
         {
           "text": "검은 볼그릇에 상추채·양배추채 한 줌씩 + 참기름 1숟갈 + 양념장 3숟갈 담아두기",
+          "photo": "/images/guide/bowl-tall.jpg",
           "id": "24337-s3"
         },
         {
           "text": "큰 냄비에 물을 받아 라면 조리기 '조리 시작' 누르기",
+          "photo": "/images/guide/pot-large.jpg",
           "id": "24337-s4"
         },
         {
@@ -5157,19 +5634,55 @@
       "archiveReason": null,
       "thumb": "/images/menus/23508.jpg",
       "thumbSource": "default",
-      "badges": [],
+      "badges": [
+        "옛날 레시피 표 반영",
+        "실물 사진 연결"
+      ],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
+      "ingredients": [
+        "냉동 치즈불닭덮밥",
+        "밥",
+        "깨(또는 후리가케)",
+        "단무지(손님 요청 시에만)"
+      ],
+      "steps": [
+        {
+          "text": "냉동 치즈불닭덮밥 꺼내기 (포장 비닐 살짝 뜯기)",
+          "id": "23508-s1"
+        },
+        {
+          "text": "전자레인지에 5분 돌리기",
+          "timerSec": 300,
+          "id": "23508-s2"
+        },
+        {
+          "text": "튤립그릇에 밥 담기",
+          "photo": "/images/guide/bowl-tulip.jpg",
+          "id": "23508-s3"
+        },
+        {
+          "text": "데운 치즈불닭을 밥 위에 담기",
+          "id": "23508-s4"
+        },
+        {
+          "text": "깨(또는 후리가케) 뿌리기",
+          "id": "23508-s5"
+        },
+        {
+          "text": "단무지·김치는 손님 요청 시에만 제공 — 요청 시 단무지 함께 담기",
+          "id": "23508-s6"
+        }
+      ],
       "tips": [
-        "치즈불닭덮밥 조리법이 노션·vFlat에 없습니다. 위키에 작성해 주세요."
+        "전자레인지 5분 조리",
+        "단무지·김치는 손님 요청 시에만 제공"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "전자레인지 5분 → 튤립그릇에 밥 + 데운 소스 + 깨(또는 후리가케) (단무지는 요청 시에만)"
     },
     {
       "id": "23981",
@@ -5183,7 +5696,7 @@
       "thumb": "/images/menus/23981.jpg",
       "thumbSource": "default",
       "badges": [
-        "vFlat 기본 흐름 — 세부 확인 권장"
+        "치킨 3분 + 잘라서 1분"
       ],
       "cupGuide": false,
       "ingredients": [
@@ -5206,7 +5719,8 @@
           "id": "23981-s3"
         },
         {
-          "text": "치킨은 튀김기 5분 튀겨 올리기",
+          "text": "치킨은 튀김기 3분 후 잘라서 1분 더 튀겨 올리기 (3분 → 잘라서 +1분)",
+          "timerSec": 180,
           "id": "23981-s4"
         },
         {
@@ -5215,14 +5729,14 @@
         }
       ],
       "tips": [
-        "vFlat 마요덮밥 기본 흐름: 밥 → 양파 → 계란스크램블 → 재료 (튀김류 5분 튀김 / 스팸 구움)"
+        "치킨 튀김: 튀김기 3분 후 잘라서 1분 더 (3분 → 잘라서 +1분)"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00",
       "status": "full",
       "statusLabel": "정식 레시피",
-      "summary": "마요덮밥 기본 흐름: 밥 → 양파 → 계란스크램블 → 치킨은 튀김기 5분 튀겨 올리기"
+      "summary": "마요덮밥 기본 흐름: 밥 → 양파 → 계란스크램블 → 치킨은 튀김기 3분 후 잘라서 +1분"
     },
     {
       "id": "23673",
@@ -5259,7 +5773,8 @@
           "id": "23673-s3"
         },
         {
-          "text": "치킨까스는 튀김기 5분 튀겨 올리기",
+          "text": "치킨까스(오른쪽 작은 원형)는 튀김기 5분 튀겨 올리기",
+          "photo": "/images/guide/compare-katsu.jpg",
           "id": "23673-s4"
         },
         {
@@ -5268,7 +5783,8 @@
         }
       ],
       "tips": [
-        "vFlat 마요덮밥 기본 흐름: 밥 → 양파 → 계란스크램블 → 재료 (튀김류 5분 튀김 / 스팸 구움)"
+        "vFlat 마요덮밥 기본 흐름: 밥 → 양파 → 계란스크램블 → 재료 (튀김류 5분 튀김 / 스팸 구움)",
+        "사진: 왼쪽 큰 타원형이 돈까스, 오른쪽 작은 원형이 치킨까스 — 헷갈리지 않게 주의!"
       ],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
@@ -5430,13 +5946,11 @@
       "steps": [
         {
           "text": "계란치즈토스트 조리하기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24118-s1"
         },
         {
           "text": "펩시와 함께 제공",
-          "timer_sec": null,
-          "photo": null
+          "id": "24118-s2"
         }
       ],
       "tips": [],
@@ -5661,18 +6175,17 @@
       "steps": [
         {
           "text": "통삼겹 꺼내서 전자레인지 1분 돌리기",
-          "timer_sec": 60,
-          "photo": null
+          "timerSec": 60,
+          "id": "24353-s1"
         },
         {
           "text": "통삼겹 기계에 식용유 두르고 후추 뿌리기",
-          "timer_sec": null,
-          "photo": null
+          "id": "24353-s2"
         },
         {
           "text": "250°C로 10분 — 통삼겹 기계 조리",
-          "timer_sec": 600,
-          "photo": null
+          "timerSec": 600,
+          "id": "24353-s3"
         }
       ],
       "tips": [
@@ -5768,10 +6281,12 @@
         },
         {
           "text": "검은 볼그릇에 상추채·양배추채 한 줌씩 + 참기름 1숟갈 + 양념장 3숟갈 담아두기",
+          "photo": "/images/guide/bowl-tall.jpg",
           "id": "24350-s3"
         },
         {
           "text": "큰 냄비에 물을 받아 라면 조리기 '조리 시작' 누르기",
+          "photo": "/images/guide/pot-large.jpg",
           "id": "24350-s4"
         },
         {
@@ -6010,23 +6525,20 @@
       "steps": [
         {
           "text": "감자튀김 튀김기 3분 튀기기",
-          "timer_sec": 180,
-          "photo": null
+          "timerSec": 180,
+          "id": "23678-s1"
         },
         {
           "text": "주문된 핫도그 조리하기",
-          "timer_sec": null,
-          "photo": null
+          "id": "23678-s2"
         },
         {
           "text": "은색 손잡이 그릇에 감자튀김 담고 케찹 뿌리기",
-          "timer_sec": null,
-          "photo": null
+          "id": "23678-s3"
         },
         {
           "text": "콜라와 함께 제공",
-          "timer_sec": null,
-          "photo": null
+          "id": "23678-s4"
         }
       ],
       "tips": [],
@@ -6264,7 +6776,8 @@
           "id": "24368-s1"
         },
         {
-          "text": "(정수기 옆) 냉장고 → 냉동 닭갈비 꺼내기 → 전자레인지 3분",
+          "text": "(정수기 옆) 냉장고 → 올품 순한맛 닭갈비 300g 꺼내기 → 전자레인지 3분",
+          "photo": "/images/guide/pack-olpum-dakgalbi.jpg",
           "timerSec": 180,
           "id": "24368-s2"
         },
@@ -6287,6 +6800,7 @@
         },
         {
           "text": "높은 그릇에 밥 담기 (공기밥 1개 정도)",
+          "photo": "/images/guide/bowl-tall.jpg",
           "id": "24368-s7"
         },
         {
@@ -7076,8 +7590,8 @@
       "emoji": "⚠️",
       "title": "주의사항",
       "sortOrder": 2,
-      "summary": "소스 통, +덮밥/+볶음밥 규칙, 계란 익힘 정도.",
-      "content": "- 소스 통 꺼내지 말 것 — 냉장고 앞에서 해결한다\n- + 덮밥 → 말 없으면 보통 **제육덮밥**\n- + 볶음밥 → 말 없으면 보통 **새우볶음밥**\n- 고기는 잘 익혀서 제공 (김치찌개 등)\n- 계란후라이: 반숙(노른자가 터지지 않게)가 기본, 여성 손님이면 완숙 (짜계치 기준)\n- 1리터 음료 = 기본 용량의 2배",
+      "summary": "소스 통, +덮밥/+볶음밥 규칙, 계란 익힘 정도, 단무지·김치 제공 규칙.",
+      "content": "- 소스 통 꺼내지 말 것 — 냉장고 앞에서 해결한다\n- + 덮밥 → 말 없으면 보통 **제육덮밥**\n- + 볶음밥 → 말 없으면 보통 **새우볶음밥**\n- 고기는 잘 익혀서 제공 (김치찌개 등)\n- 계란후라이: 반숙(노른자가 터지지 않게)가 기본, 여성 손님이면 완숙 (짜계치 기준)\n- 1리터 음료 = 기본 용량의 2배\n- 단무지·김치는 손님 요청 시에만 제공",
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00"
     },
@@ -7140,6 +7654,18 @@
       "sortOrder": 8,
       "summary": "자주 묻는 질문 — 편집으로 계속 추가하세요.",
       "content": "**Q. '+덮밥'은 무슨 덮밥인가요?**\nA. 말이 없으면 제육덮밥입니다.\n\n**Q. '+볶음밥'은 무슨 볶음밥인가요?**\nA. 말이 없으면 새우볶음밥입니다.\n\n**Q. 소스 통을 꺼내도 되나요?**\nA. 안 됩니다. 냉장고 앞에서 해결하세요.\n\n**Q. 계란후라이 완숙인가요?**\nA. 기본은 반숙(노른자가 터지지 않게), 여성 손님이면 완숙으로 구워 주세요.\n\n**Q. 1리터 음료는 어떻게 만드나요?**\nA. 기본 용량의 2배입니다.\n\n**Q. 신버전 기준선이 뭔가요?**\nA. 투명컵 기준선 1(얼음 가득) / 2 / 3(물 50%)입니다. '음료 기준선 & 계량' 탭을 확인하세요.\n\n**Q. 레시피가 없는데 주문이 들어왔어요.**\nA. 아는 대로 만들고, 만든 순서를 위키에 기록해 주세요. 모든 알바생에게 도움이 됩니다!",
+      "authorName": "매장 기본 매뉴얼",
+      "updatedAt": "2026-12-21T00:00:00+09:00"
+    },
+    {
+      "id": "bowls-syrups",
+      "emoji": "🥣",
+      "title": "그릇·시럽·헷갈리는 재료",
+      "sortOrder": 9,
+      "summary": "튤립그릇·볼그릇·큰 냄비, 시럽 3종(라벨 확인 필수), 돈까스 vs 치킨까스, 닭갈비·김치짜글이 포장 구분",
+      "content": "## 그릇 구분\n\n### 은색그릇 / 튤립그릇\n![은색그릇(튤립그릇) — 가운데가 오목한 은색 둥근 그릇](/images/guide/bowl-tulip.jpg)\n- 은색이고 가운데가 오목하게 들어간 둥근 그릇 = **튤립그릇(은색그릇)**\n- 냉동 볶음밥·덮밥·김치볶음밥 등 밥 메뉴 담을 때 사용\n\n### 높은 그릇 / 검은 볼그릇\n![높은 그릇(검은 볼그릇) — 검은색의 깊은 둥근 그릇](/images/guide/bowl-tall.jpg)\n- 검은색의 깊고 높은 그릇 = **높은 그릇(검은 볼그릇)**\n- 쫄면 양념장·직접만든 통큰닭갈비덮밥 밥 담을 때 사용\n\n### 큰 냄비\n![큰 냄비 — 손잡이 2개 달린 검은 냄비](/images/guide/pot-large.jpg)\n- 16도 비빔면·팔도비빔면·쫄면 삶을 때 사용하는 **큰 냄비**\n\n## 시럽 구분\n\n### 포모나 시럽 3종 (헤이즐넛 / 바닐라 / 블루큐라소)\n![포모나 시럽 3종 — 왼쪽 노란 라벨 헤이즐넛, 가운데 흰 꽃 라벨 바닐라, 오른쪽 파란 라벨 블루큐라소](/images/guide/syrup-pomona.jpg)\n> ⚠️ 세 병 위치가 바뀔 수 있으니 반드시 라벨 이름 확인 후 펌핑하세요!\n- 왼쪽 노란 라벨 = **헤이즐넛 시럽** (POMONA HAZELNUT SYRUP)\n- 가운데 흰 꽃 라벨 = **바닐라 시럽** (POMONA VANILLA SYRUP)\n- 오른쪽 파란 라벨 = **블루큐라소 시럽** (POMONA BLUE CURACAO SYRUP)\n\n### 매실 원액 / 석류 원액 / 슈가 시럽\n![매실 원액(초록 라벨) · 석류 원액(빨간 라벨) · 슈가 시럽(미숫가루라떼용)](/images/guide/syrup-juice.jpg)\n- 왼쪽 초록 라벨 = **매실 원액** (참다운 매실)\n- 가운데 빨간 라벨 = **석류 원액** (석류)\n- 오른쪽 = **슈가 시럽** (미숫가루라떼용)\n\n## 자주 헷갈리는 돈까스 vs 치킨까스\n![돈까스 vs 치킨까스 — 왼쪽 큰 타원형 = 돈까스, 오른쪽 작은 원형 = 치킨까스](/images/guide/compare-katsu.jpg)\n- **왼쪽 큰 타원형 = 돈까스** — 돈까스 / 등심돈까스 마요덮밥 / 쫄돈까스\n- **오른쪽 작은 원형 = 치킨까스** — 치킨까스 / 치킨까스 마요덮밥\n\n## 냉동 닭갈비 포장 구분\n![한끼의품격 간장닭갈비 200g](/images/guide/pack-soy-dakgalbi.jpg)\n- **한끼의품격 간장닭갈비 200g** → 간장닭갈비덮밥\n\n![한끼의품격 매콤닭갈비 200g](/images/guide/pack-spicy-dakgalbi.jpg)\n- **한끼의품격 매콤닭갈비 200g** → 매콤닭갈비덮밥\n\n![올품 순한맛 닭갈비 300g](/images/guide/pack-olpum-dakgalbi.jpg)\n- **올품 순한맛 닭갈비 300g** → 직접만든 통큰닭갈비덮밥\n\n## 김치짜글이 덮밥소스\n![한끼의품격 김치짜글이 덮밥소스 230g](/images/guide/pack-kimchi-jjageuli.jpg)\n- **한끼의품격 김치짜글이 덮밥소스 230g** → 김치짜글이덮밥 (전자레인지 4~5분)\n\n## 선반 손글씨 메모 (냉라면 · 어묵우동)\n![냉라면 선반 메모 — 열라면 + 콩나물 + 건더기 스프 / 라면스프 + 간장 4 + 설탕 2 + 식초 2 (밥숟가락) / 물 종이컵 1개반 + 얼음 + 파](/images/guide/shelf-naeng-ramen.jpg)\n- **냉라면**: 열라면 + 콩나물 + 건더기 스프 끓이기 → 라면그릇에 라면스프 + 간장 4 + 설탕 2 + 식초 2 (밥숟가락 기준) + 물 종이컵 1개반 + 얼음 → 찬물 헹군 면 + 파\n\n![어묵우동 선반 메모 — 혼다시 반스푼 + 우동다시 3 + 맛술 1 / 라면기 조리시작(어묵 적당히) / 토핑: 고춧가루 + 파 + 우동 건더기 + 김가루](/images/guide/shelf-fishcake-udon.jpg)\n- **어묵우동**: 혼다시 반스푼 + 청수 우동다시 3 + 맛술 1 → 면 + 어묵 적당히 넣고 라면 조리기 조리 시작 → 고춧가루 + 파 + 우동 건더기 + 김가루\n\n## 반찬 제공 규칙\n> 단무지·김치는 손님 요청 시에만 제공합니다!\n",
+      "image": "/images/guide/compare-katsu.jpg",
+      "imageCaption": "자주 헷갈리는 돈까스(왼쪽 큰 타원형) vs 치킨까스(오른쪽 작은 원형)",
       "authorName": "매장 기본 매뉴얼",
       "updatedAt": "2026-12-21T00:00:00+09:00"
     }
