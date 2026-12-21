@@ -134,3 +134,34 @@ export function storageRelativeTime(iso: string | null | undefined): string {
 export function normalizeStorageText(s: string): string {
   return s.toLowerCase().replace(/\s+/g, "");
 }
+
+const ZONE_EMOJI_BY_ID: Record<string, string> = {
+  "water-purifier-fridge": "❄️",
+  "kitchen-fridge": "🧊",
+  "drink-fridge": "🥤",
+  "zone-ramen-cooker": "🍜",
+  "zone-kitchen-upper-shelf": "🍲",
+  "zone-microwave-shelf": "🌶️",
+  "zone-window-seasoning": "🧂",
+  "zone-kitchen-lower-cabinet": "🗄️",
+  "zone-choco-seasoning": "🍫",
+  "zone-coffee-straw": "☕",
+};
+
+/** 구역별 고유 이모지 — 기본 제공 구역은 고정, 사용자가 추가한 구역은 이름으로 추정하고 없으면 📍 */
+export function storageZoneEmoji(zone: Pick<StorageZone, "id" | "name"> | null | undefined): string {
+  if (!zone) return "📍";
+  if (ZONE_EMOJI_BY_ID[zone.id]) return ZONE_EMOJI_BY_ID[zone.id];
+  const n = `${zone.id} ${zone.name}`;
+  if (n.includes("조리기") || n.includes("라면")) return "🍜";
+  if (n.includes("음료")) return "🥤";
+  if (n.includes("커피") || n.includes("빨대")) return "☕";
+  if (n.includes("초코") || n.includes("시즈닝")) return "🍫";
+  if (n.includes("전자레인지")) return "🌶️";
+  if (n.includes("창가") || n.includes("조미료")) return "🧂";
+  if (n.includes("수납장")) return "🗄️";
+  if (n.includes("선반")) return "🍲";
+  if (n.includes("정수기")) return "❄️";
+  if (n.includes("냉장고")) return "🧊";
+  return "📍";
+}

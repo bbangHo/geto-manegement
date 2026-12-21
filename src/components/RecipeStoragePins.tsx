@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { pinColor, type StorageMode, type StoragePin, type StorageZone } from "@/lib/storage";
+import { pinColor, storageZoneEmoji, type StorageMode, type StoragePin, type StorageZone } from "@/lib/storage";
 import { matchRecipeStoragePins } from "@/lib/storage-match";
 import type { MenuItem } from "@/lib/types";
 
@@ -125,7 +125,9 @@ export function RecipeStoragePins({ menu }: { menu: MenuItem }) {
       {active && activeColor && (
         <div key={active.pin.id} className="animate-pop mt-3 overflow-hidden rounded-2xl bg-ink-50/70 ring-1 ring-ink-100">
           <div className="flex items-center justify-between gap-2 px-3 pt-2.5">
-            <p className="min-w-0 truncate text-xs font-extrabold text-ink-800">📍 {active.zone.name}</p>
+            <p className="min-w-0 truncate text-xs font-extrabold text-ink-800">
+              {storageZoneEmoji(active.zone)} {active.zone.name}
+            </p>
             <button
               type="button"
               onClick={() => setActivePinId(null)}

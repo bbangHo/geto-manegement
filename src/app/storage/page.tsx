@@ -9,6 +9,7 @@ import {
   pinColor,
   storageAbsoluteTime,
   storageRelativeTime,
+  storageZoneEmoji,
   STORAGE_COLORS,
   type StorageMode,
   type StoragePin,
@@ -793,7 +794,7 @@ export default function StoragePage() {
           </div>
 
           {zones.length > 1 && (
-            <div className="no-scrollbar mx-auto mb-2 flex max-w-2xl gap-1.5 overflow-x-auto pb-1">
+            <div className="mx-auto mb-2 grid max-w-2xl grid-cols-2 gap-1.5 sm:flex sm:flex-wrap">
               {zones.map((z) => {
                 const active = z.id === currentZone.id;
                 return (
@@ -808,11 +809,14 @@ export default function StoragePage() {
                       setPicker(null);
                       setConfirmDelete(false);
                     }}
-                    className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-bold transition active:scale-95 ${
+                    className={`flex min-h-[40px] items-center gap-1.5 rounded-2xl px-3 py-2 text-left text-[11px] font-bold leading-tight transition active:scale-95 sm:shrink-0 sm:rounded-full sm:text-xs ${
                       active ? "bg-ink-900 text-white" : "bg-white text-ink-500 ring-1 ring-ink-200"
                     }`}
                   >
-                    📍 {z.name}
+                    <span className="shrink-0 text-sm leading-none" aria-hidden>
+                      {storageZoneEmoji(z)}
+                    </span>
+                    <span className="min-w-0 break-keep">{z.name}</span>
                   </button>
                 );
               })}
