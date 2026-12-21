@@ -404,7 +404,7 @@ export default function PokemonPage() {
                   <p className="text-[10px] font-bold text-ink-500">오늘 남은 몬스터볼</p>
                   <p className="text-xl font-extrabold leading-tight">
                     🔴 {wallet?.balls ?? 0}개
-                    <span className="ml-1 text-[10px] font-bold text-ink-400">/ 최대 {wallet?.maxBalls ?? 9}</span>
+                    <span className="ml-1 text-[10px] font-bold text-ink-400">/ 최대 {wallet?.maxBalls ?? 30}</span>
                   </p>
                 </div>
               </div>
@@ -894,7 +894,7 @@ export default function PokemonPage() {
       </section>
 
       <p className="px-2 pb-2 text-center text-[10px] leading-relaxed text-ink-400">
-        🔴 매일 3개 자동 충전(최대 9개) · 레시피 작성·수정 보너스 +1(하루 1회) · 재료 지도·가이드 수정 보너스 +1(하루 1회)
+        🔴 오늘 접속 시 +3개 · 미접속 일수마다 +1개씩 누적 충전(최대 30개) · 레시피 작성·수정 +1(하루 1회) · 재료 지도·가이드 수정 +1(하루 1회)
         <br />
         포켓몬 스프라이트: PokeAPI sprites · 1세대 151마리
       </p>

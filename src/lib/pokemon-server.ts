@@ -13,7 +13,7 @@ export const MAX_WILD = 6;
 export const SPAWN_MIN_MS = 20 * 60 * 1000; // 20분
 export const SPAWN_MAX_MS = 45 * 60 * 1000; // 45분
 export const DAILY_GRANT = 3;
-export const MAX_BALLS = 9;
+export const MAX_BALLS = 30;
 export const RECENT_FEED_LIMIT = 15;
 
 export type BonusKind = "recipe" | "other";
@@ -413,8 +413,9 @@ function localEnsureWallet(state: LocalState, trainer: string): LocalWallet {
     state.wallets.set(trainer, w);
   } else if (!w.lastGrantDate || w.lastGrantDate < today) {
     if (w.lastGrantDate) {
-      const days = Math.max(1, Math.min(3, Math.round((Date.parse(today) - Date.parse(w.lastGrantDate)) / 86400000)));
-      w.balls = Math.min(MAX_BALLS, w.balls + DAILY_GRANT * days);
+      const days = Math.max(1, Math.round((Date.parse(today) - Date.parse(w.lastGrantDate)) / 86400000));
+      const grant = DAILY_GRANT + Math.max(0, days - 1);
+      w.balls = Math.min(MAX_BALLS, w.balls + grant);
     }
     w.lastGrantDate = today;
   }

@@ -63,7 +63,7 @@ on conflict (key) do nothing;
 
 -- ── 4. 함수 ─────────────────────────────────────────────────────────────────
 
--- 4-1. 지갑 조회/생성 + KST 하루 기준 일일 3개 충전 (최대 9개)
+-- 4-1. 지갑 조회/생성 + KST 하루 기준 일일 3개 충전 + 미접속일 하루당 +1개 (최대 30개)
 create or replace function public.pokemon_wallet_get(p_trainer text)
 returns jsonb
 language plpgsql
@@ -83,7 +83,7 @@ begin
   on conflict (trainer_name) do nothing;
 
   update public.pokemon_wallets
-     set balls = least(9, balls + 3 * least(greatest((v_today - coalesce(last_grant_date, v_today)), 1), 3)),
+     set balls = least(30, balls + 3 + greatest((v_today - coalesce(last_grant_date, v_today)) - 1, 0)),
          last_grant_date = v_today,
          updated_at = now()
    where trainer_name = trim(p_trainer)
@@ -98,7 +98,7 @@ begin
     'last_recipe_bonus_date', v_w.last_recipe_bonus_date,
     'last_other_bonus_date', v_w.last_other_bonus_date,
     'daily_grant', 3,
-    'max_balls', 9
+    'max_balls', 30
   );
 end;
 $$;
