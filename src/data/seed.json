@@ -6709,17 +6709,23 @@
       "thumbSource": "custom",
       "badges": [],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
-      "tips": [
-        "비타스톰(1리터) 조리법이 없습니다. 1리터 전용컵 기준으로 위키에 작성해 주세요."
+      "ingredients": [
+        { "name": "비타500", "amount": "2병", "note": "" },
+        { "name": "파워에이드", "amount": "1리터 컵 가득", "note": "" },
+        { "name": "얼음", "amount": "1리터 전용컵", "note": "" }
       ],
+      "steps": [
+        { "order": 1, "title": "얼음 채우기", "detail": "1리터 전용컵에 얼음을 채웁니다.", "timerSec": null, "image": null },
+        { "order": 2, "title": "비타500 넣기", "detail": "비타500 2병을 컵에 붓습니다.", "timerSec": null, "image": null },
+        { "order": 3, "title": "파워에이드 채우기", "detail": "나머지 공간을 파워에이드로 채운 뒤 뚜껑·빨대를 챙겨 나갑니다.", "timerSec": null, "image": null }
+      ],
+      "tips": [],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
-      "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "updatedAt": "2026-12-21T18:38:00+09:00",
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "1리터 전용컵 · 비타500 2병 + 파워에이드"
     },
     {
       "id": "24446",
@@ -6734,17 +6740,22 @@
       "thumbSource": "custom",
       "badges": [],
       "cupGuide": false,
-      "ingredients": [],
-      "steps": [],
-      "tips": [
-        "탱크보이에이드(1리터) 조리법이 없습니다. 1리터 전용컵 기준으로 위키에 작성해 주세요."
+      "ingredients": [
+        { "name": "갈아만든 배", "amount": "1캔", "note": "" },
+        { "name": "작은 사이다", "amount": "1캔", "note": "" },
+        { "name": "얼음", "amount": "1리터 전용컵", "note": "" }
       ],
+      "steps": [
+        { "order": 1, "title": "얼음 채우기", "detail": "1리터 전용컵에 얼음을 채웁니다.", "timerSec": null, "image": null },
+        { "order": 2, "title": "갈배 + 작은 사이다 넣기", "detail": "갈아만든 배와 작은 사이다를 순서대로 부어 채운 뒤 뚜껑·빨대를 챙겨 나갑니다.", "timerSec": null, "image": null }
+      ],
+      "tips": [],
       "note": null,
       "authorName": "매장 기본 매뉴얼",
-      "updatedAt": "2026-12-21T00:00:00+09:00",
-      "status": "needs",
-      "statusLabel": "레시피 작성 필요",
-      "summary": "레시피 작성이 필요합니다."
+      "updatedAt": "2026-12-21T18:38:00+09:00",
+      "status": "full",
+      "statusLabel": "정식 레시피",
+      "summary": "1리터 전용컵 · 갈아만든 배 + 작은 사이다"
     },
     {
       "id": "24368",
