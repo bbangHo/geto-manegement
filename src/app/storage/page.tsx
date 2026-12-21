@@ -612,7 +612,10 @@ export default function StoragePage() {
               🔍
             </span>
             <input
-              type="search"
+              type="text"
+              inputMode="search"
+              enterKeyHint="search"
+              autoComplete="off"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="재료 검색 (예: 대패, 돈까스, 핫도그)"
@@ -756,7 +759,7 @@ export default function StoragePage() {
                         setSelectedId(pin.id);
                       }}
                       aria-label={`${no}번 핀 ${pin.label}`}
-                      className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center transition-all duration-150 ${
+                      className={`group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center transition-all duration-150 ${
                         isSelected ? "z-30 scale-125" : highlighted ? "z-20 scale-110" : ""
                       } ${dimmed ? "opacity-25 grayscale" : ""}`}
                       style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
@@ -773,7 +776,7 @@ export default function StoragePage() {
                       </span>
                       <span
                         className={`mt-0.5 max-w-[84px] truncate rounded-md bg-ink-900/80 px-1.5 py-0.5 text-[10px] font-bold leading-tight text-white shadow backdrop-blur-sm sm:max-w-[96px] ${
-                          isSelected || highlighted || !denseZone ? "flex" : "hidden sm:flex"
+                          isSelected || highlighted || !denseZone ? "flex" : "hidden group-hover:flex group-focus-visible:flex"
                         }`}
                       >
                         {pin.label}
