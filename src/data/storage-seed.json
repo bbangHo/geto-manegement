@@ -55,6 +55,14 @@
       "imageUrl": "/images/storage/window-seasoning.jpg",
       "sortOrder": 7,
       "updatedAt": "2026-12-21T08:21:00.000Z"
+    },
+    {
+      "id": "zone-kitchen-lower-cabinet",
+      "name": "조리대 아래 수납장",
+      "description": "식용유·라면/밥 그릇·참치캔·시즈닝 쉐이킹 봉투·후리가케·후라이팬 위치",
+      "imageUrl": "/images/storage/kitchen-lower-cabinet.jpg",
+      "sortOrder": 8,
+      "updatedAt": "2026-12-21T08:25:00.000Z"
     }
   ],
   "pins": [
@@ -806,6 +814,83 @@
       "y": 58.0,
       "color": "sky",
       "updatedAt": "2026-12-21T08:21:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-klc-1",
+      "zoneId": "zone-kitchen-lower-cabinet",
+      "label": "식용유(상단 안쪽)",
+      "memo": "왼쪽 위 안쪽 보관 (2병)",
+      "x": 33.0,
+      "y": 24.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:25:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-klc-2",
+      "zoneId": "zone-kitchen-lower-cabinet",
+      "label": "라면·밥 그릇",
+      "memo": "왼쪽 위 바깥쪽 — 라면 그릇·밥 종류 그릇",
+      "x": 34.0,
+      "y": 38.0,
+      "color": "sky",
+      "updatedAt": "2026-12-21T08:25:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-klc-3",
+      "zoneId": "zone-kitchen-lower-cabinet",
+      "label": "참치캔",
+      "memo": "왼쪽 안쪽 보관 (참치마요·주먹밥용)",
+      "x": 10.0,
+      "y": 50.0,
+      "color": "orange",
+      "updatedAt": "2026-12-21T08:25:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-klc-4",
+      "zoneId": "zone-kitchen-lower-cabinet",
+      "label": "그릇 종류(하단)",
+      "memo": "왼쪽 아래 바깥쪽 볼그릇",
+      "x": 13.0,
+      "y": 59.0,
+      "color": "sky",
+      "updatedAt": "2026-12-21T08:25:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-klc-5",
+      "zoneId": "zone-kitchen-lower-cabinet",
+      "label": "시즈닝 쉐이킹 봉투",
+      "memo": "위생팩 — 시즈닝 닭강정·감튀·팝콘치킨 흔들기용",
+      "x": 62.0,
+      "y": 36.0,
+      "color": "emerald",
+      "updatedAt": "2026-12-21T08:25:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-klc-6",
+      "zoneId": "zone-kitchen-lower-cabinet",
+      "label": "후리가케",
+      "memo": "오른쪽 위 안쪽 (주먹밥·덮밥용)",
+      "x": 85.0,
+      "y": 36.0,
+      "color": "violet",
+      "updatedAt": "2026-12-21T08:25:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-klc-7",
+      "zoneId": "zone-kitchen-lower-cabinet",
+      "label": "후라이팬",
+      "memo": "오른쪽 아래 수납칸",
+      "x": 62.0,
+      "y": 61.0,
+      "color": "rose",
+      "updatedAt": "2026-12-21T08:25:00.000Z",
       "updatedBy": "초기 등록"
     }
   ]
