@@ -35,6 +35,13 @@ const HUB_ITEMS = [
     iconCls: "bg-violet-50 text-violet-600 ring-violet-100",
   },
   {
+    href: "/guide?tab=counter-program",
+    icon: "🖥️",
+    title: "카운터 프로그램 & 단말기",
+    desc: "스마트로 카드 취소·게토 환불·단축키",
+    iconCls: "bg-emerald-50 text-emerald-600 ring-emerald-100",
+  },
+  {
     href: "/contributors",
     icon: "🏆",
     title: "기여자 명예의 전당",
