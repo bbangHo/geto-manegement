@@ -63,6 +63,14 @@
       "imageUrl": "/images/storage/kitchen-lower-cabinet.jpg",
       "sortOrder": 8,
       "updatedAt": "2026-12-21T08:25:00.000Z"
+    },
+    {
+      "id": "zone-choco-seasoning",
+      "name": "초코소스 · 시즈닝 선반",
+      "description": "달달구리아이스초코 펌프통 및 시즈닝 가루 통 위치",
+      "imageUrl": "/images/storage/choco-seasoning-shelf.jpg",
+      "sortOrder": 9,
+      "updatedAt": "2026-12-21T08:28:00.000Z"
     }
   ],
   "pins": [
@@ -891,6 +899,28 @@
       "y": 61.0,
       "color": "rose",
       "updatedAt": "2026-12-21T08:25:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-cs-1",
+      "zoneId": "zone-choco-seasoning",
+      "label": "시즈닝 가루 통",
+      "memo": "시즈닝 닭강정·팝콘치킨·포테이토용 가루 (하얀 사각 통)",
+      "x": 36.0,
+      "y": 69.0,
+      "color": "amber",
+      "updatedAt": "2026-12-21T08:28:00.000Z",
+      "updatedBy": "초기 등록"
+    },
+    {
+      "id": "pin-cs-2",
+      "zoneId": "zone-choco-seasoning",
+      "label": "아이스초코 펌프통",
+      "memo": "달달구리아이스초코용 초콜릿소스 펌프 (기본 3펌프 / 1리터 6펌프)",
+      "x": 65.0,
+      "y": 56.0,
+      "color": "orange",
+      "updatedAt": "2026-12-21T08:28:00.000Z",
       "updatedBy": "초기 등록"
     }
   ]
