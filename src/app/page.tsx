@@ -42,6 +42,13 @@ const HUB_ITEMS = [
     iconCls: "bg-emerald-50 text-emerald-600 ring-emerald-100",
   },
   {
+    href: "/guide?tab=portioning-guide",
+    icon: "⚖️",
+    title: "냉동 소분 기준 (g)",
+    desc: "기존 재료 무게 재고 똑같이 소분 · g 기록",
+    iconCls: "bg-indigo-50 text-indigo-600 ring-indigo-100",
+  },
+  {
     href: "/contributors",
     icon: "🏆",
     title: "기여자 명예의 전당",
