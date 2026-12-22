@@ -94,6 +94,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <div className="ml-auto flex items-center gap-1.5 md:ml-0">
             <Link
+              href="/analytics"
+              aria-label="화면 분석"
+              title="화면 분석"
+              className={`flex h-9 w-9 items-center justify-center rounded-full text-[15px] transition ${
+                isActive(pathname, "/analytics") ? "bg-brand-50 text-brand-700" : "text-ink-500 hover:bg-ink-100"
+              }`}
+            >
+              📊
+            </Link>
+            <Link
               href="/history"
               aria-label="편집 역사"
               title="편집 역사"
@@ -154,6 +164,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                       className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ink-50"
                     >
                       🏆 기여자 명예의 전당
+                    </Link>
+                    <Link
+                      href="/analytics"
+                      onClick={() => setAccountOpen(false)}
+                      className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-700 hover:bg-ink-50"
+                    >
+                      📊 화면 분석
                     </Link>
                     <button
                       type="button"
