@@ -111,8 +111,9 @@ function TrackerInner() {
   // pathname + 의미 있는 쿼리만 남긴 정규화 경로 (추적 제외 화면이면 null)
   const path = useMemo(() => normalizeAnalyticsPath(pathname, search), [pathname, search]);
 
-  // 작성자 닉네임은 읽기 전용으로만 참조 (편집 잠금이 풀린 경우에만 값이 있다)
-  const { authorName } = useWiki();
+  // 작성자 닉네임은 읽기 전용으로만 참조한다. 실제로 편집 잠금이 풀린(로그인된) 경우에만 기록하고,
+  // 잠금 상태에서 남아 있는 옛 localStorage 닉네임은 익명으로 취급한다.
+  const { authorName, editUnlocked } = useWiki();
 
   const actorRef = useRef<string | null>(null);
   const viewRef = useRef<ActiveView | null>(null);
@@ -121,8 +122,8 @@ function TrackerInner() {
   const lastPathRef = useRef<string | null>(null);
 
   useEffect(() => {
-    actorRef.current = authorName ? authorName.trim().slice(0, 40) || null : null;
-  }, [authorName]);
+    actorRef.current = editUnlocked && authorName ? authorName.trim().slice(0, 40) || null : null;
+  }, [authorName, editUnlocked]);
 
   const getCtx = (): TrackerContext => ({
     sessionId: idsRef.current?.sessionId ?? "",
